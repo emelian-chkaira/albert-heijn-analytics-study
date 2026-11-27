@@ -92,6 +92,8 @@ def _embedder() -> FastEmbedEmbedder:
 
 
 def _search_docs(session: Session = Depends(get_session)) -> SearchDocs:
+    if not get_settings().document_search:
+        raise NotReadyError("Document search is switched off on this small server")
     return SearchDocs(_embedder(), SqlChunkStore(session))
 
 
@@ -105,7 +107,12 @@ def _sql(query_class):
 
 
 def _store() -> DatasetStore:
-    return DatasetStore(get_settings().artifacts_dir)
+    settings = get_settings()
+    return DatasetStore(
+        settings.artifacts_dir,
+        memory_limit=settings.query_memory_limit,
+        threads=settings.query_threads,
+    )
 
 
 def _forecast_measure() -> ForecastMeasure:
@@ -225,7 +232,7 @@ def create_app() -> FastAPI:
         app.include_router(feature.router)
 
     settings = get_settings()
-    add_mode(app, settings.public_demo)
+    add_mode(app, settings.public_demo, settings.document_search)
     if settings.frontend_dir:
         add_web_pages(app, settings.frontend_dir)   # last: it answers every other address
     return app

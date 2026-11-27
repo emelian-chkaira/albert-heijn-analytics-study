@@ -158,22 +158,20 @@ The first start takes about two minutes. Port 8000 must be free. After changing 
 </details>
 
 <details>
-<summary><b>Put a public demo online (Google Cloud Run)</b></summary>
+<summary><b>Put a public demo online (Render)</b></summary>
 
-The root `Dockerfile` builds one container with the pages, the API, the data and the models. It starts in
-**public demo mode**: visitors can explore and calculate, but cannot save, upload, publish or delete, and the
-AI analyst never calls a paid service.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/emelian-chkaira/albert-heijn-analytics-study)
 
-In [Google Cloud Shell](https://shell.cloud.google.com), with a project that has billing enabled:
+[`render.yaml`](render.yaml) describes one free web service built from the root `Dockerfile`: the pages, the
+API, the data and the models in one container. It starts in **public demo mode**: visitors can explore and
+calculate, but cannot save, upload, publish or delete, and the AI analyst never calls a paid service.
 
-```bash
-git clone https://github.com/emelian-chkaira/albert-heijn-analytics-study
-cd albert-heijn-analytics-study
-gcloud run deploy albert-heijn-study --source . --region europe-west4 --allow-unauthenticated --memory 2Gi --max-instances 1
-```
+Limits of the free server (512 MB of memory, very little processor time):
 
-Light use should fit Cloud Run's free allowance, but storing the container image can cost a little each month.
-Set a budget alert. The server sleeps when idle, so the first visit after a pause is slow.
+- Document search is switched off, and each SQL query may use only a little memory.
+- Heavy calculations run one at a time, and some take a long while.
+- It sleeps after 15 minutes without visitors, so the next visit takes a minute or more.
+- It may restart under heavy use. Every start begins from the same clean data.
 </details>
 
 **Tests and checks**

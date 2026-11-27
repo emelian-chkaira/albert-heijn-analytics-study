@@ -14,7 +14,9 @@ UPLOAD_PREFIX = "upload_"
 
 
 class DatasetStore:
-    def __init__(self, artifacts_dir: Path) -> None:
+    def __init__(self, artifacts_dir: Path, **engine_limits) -> None:
+        """``engine_limits`` (memory_limit, threads) apply to every dataset opened."""
+        self._engine_limits = engine_limits
         self.marts_dir = Path(artifacts_dir) / "marts"
         self.uploads_dir = Path(artifacts_dir) / "uploads"
 
@@ -67,10 +69,12 @@ class DatasetStore:
         if key.startswith(UPLOAD_PREFIX):
             if key not in {u["key"] for u in self.uploads()}:
                 raise NotFoundError("No uploaded dataset with that name")
-            return Warehouse({key: self.upload_paths(key)[0]}, key, **limits)
+            return Warehouse(
+                {key: self.upload_paths(key)[0]}, key, **self._engine_limits, **limits
+            )
         files = self.builtin_files()
         if not self.ready():
             raise NotReadyError("The analysis datasets are missing. Run the pipeline first.")
         if key not in files:
             raise NotFoundError(f"Unknown dataset '{key}'")
-        return Warehouse(files, key, **limits)
+        return Warehouse(files, key, **self._engine_limits, **limits)

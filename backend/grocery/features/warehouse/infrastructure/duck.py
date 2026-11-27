@@ -56,12 +56,14 @@ class Warehouse:
         timeout_s: float = 90,
         memory_limit: str = "2GB",
         max_rows: int = 500,
+        threads: int = 4,
     ) -> None:
         self.key = main
         self.timeout_s = timeout_s
         self.max_rows = max_rows
         paths = {name: literal(str(path.resolve())) for name, path in files.items()}
-        self.conn = duckdb.connect(":memory:", config={"memory_limit": memory_limit, "threads": 4})
+        config = {"memory_limit": memory_limit, "threads": threads}
+        self.conn = duckdb.connect(":memory:", config=config)
         self.conn.execute(f"SET allowed_paths = [{', '.join(paths.values())}]")
         self.conn.execute("SET enable_external_access = false")
         for name, path in paths.items():

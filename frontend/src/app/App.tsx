@@ -14,7 +14,7 @@ import ForecastPage from "../features/forecast/ForecastPage";
 import ModelQualityPage from "../features/model-quality/ModelQualityPage";
 import OverviewPage from "../features/overview/OverviewPage";
 import SegmentsPage from "../features/segments/SegmentsPage";
-import { DemoNotice } from "./DemoNotice";
+import { DemoNotice, useMode } from "./DemoNotice";
 import Tour from "../features/tour/Tour";
 import { longDate, num } from "../shared/lib/format";
 import { usePersisted } from "../shared/lib/usePersisted";
@@ -82,6 +82,7 @@ const NAV = [
 
 export default function App() {
   const meta = useMeta();
+  const noSearch = useMode()?.document_search === false;
   const { pathname } = useLocation();
   const [seenTour, setSeenTour] = usePersisted("gi-tour-seen", false);
   const [touring, setTouring] = useState(!seenTour);   // opens by itself on the first visit
@@ -105,7 +106,7 @@ export default function App() {
           {NAV.map((group) => (
             <div key={group.title} className="nav-group">
               <span>{group.title}</span>
-              {group.items.map((item) => (
+              {group.items.filter((item) => !(noSearch && item.to === "/assistant")).map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.to === "/"}>
                   <Icon name={item.icon} />
                   {item.label}

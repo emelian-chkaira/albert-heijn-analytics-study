@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     public_demo: bool = False
     # Folder with the built web pages; when set, the API server serves them too.
     frontend_dir: Path | None = None
+    # For small servers: cap what one SQL query may use, and switch off the search model.
+    query_memory_limit: str = "2GB"
+    query_threads: int = 4
+    document_search: bool = True
     # The AI analyst uses Claude when a key is set; without one it uses a rule-based
     # planner that runs offline.
     anthropic_api_key: str | None = None

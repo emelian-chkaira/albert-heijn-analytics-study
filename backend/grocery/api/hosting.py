@@ -6,6 +6,7 @@
 * One server can also serve the built web pages, so no separate web server is needed.
 """
 
+import asyncio
 import re
 from pathlib import Path
 
@@ -22,21 +23,27 @@ CALCULATIONS = re.compile(
 BLOCKED = "This is a public demo: saving, uploading, publishing and deleting are switched off."
 
 
-def add_mode(app: FastAPI, public_demo: bool) -> None:
+def add_mode(app: FastAPI, public_demo: bool, document_search: bool = True) -> None:
     """Tell the web pages which mode they are in, and enforce it."""
 
     @app.get("/api/mode", tags=["meta"])
     def mode() -> dict:
-        return {"public_demo": public_demo}
+        return {"public_demo": public_demo, "document_search": document_search}
 
     if not public_demo:
         return
+
+    # A small server cannot afford two heavy calculations at once, so they queue.
+    one_at_a_time = asyncio.Semaphore(1)
 
     @app.middleware("http")
     async def read_only(request: Request, call_next):
         calculation = request.method == "POST" and CALCULATIONS.match(request.url.path)
         if request.method not in READ_METHODS and not calculation:
             return JSONResponse(status_code=403, content={"detail": BLOCKED})
+        if calculation:
+            async with one_at_a_time:
+                return await call_next(request)
         return await call_next(request)
 
 

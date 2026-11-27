@@ -1,0 +1,12 @@
+# Render Blueprint: one free web service that builds the root Dockerfile.
+# The app starts in public demo mode (set in the Dockerfile): visitors cannot change anything.
+services:
+  - type: web
+    name: albert-heijn-analytics-study
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/mode
+    autoDeploy: true
