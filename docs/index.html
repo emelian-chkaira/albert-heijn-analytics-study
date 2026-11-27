@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albert Heijn Analytics Study: interactive infographic (unofficial)</title>
+<meta name="description" content="Unofficial learning project: real-world uses of statistics in a supermarket business, on open and simulated data.">
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--soft:#f3efe8;--ink:#1d1d1f;--muted:#625d55;--line:#e9e3d9;--accent:#d9480f;--accent-soft:#ffeede;--accent-ink:#fff;--second:#2563eb;--bad:#c0261b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101113;--card:#1a1c1f;--soft:#24272b;--ink:#edebe7;--muted:#a9a49b;--line:#313439;--accent:#ff8a3d;--accent-soft:#33231a;--accent-ink:#1f0e00;--second:#6ea8fe;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 18px 60px;display:flex;flex-direction:column;gap:22px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em}
+h2{font-size:22px;margin-bottom:4px}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.notice{background:var(--accent-soft);border-radius:14px;padding:12px 16px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.flow button{border-radius:16px;text-align:left;padding:14px}
+.flow small{display:block;font-weight:500;opacity:.8}
+.panel{background:var(--soft);border-radius:14px;padding:14px 16px;min-height:96px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--soft);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+label{display:flex;flex-direction:column;gap:4px;flex:1 1 220px;font-size:14px;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,230px) 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:16px;border-radius:6px;background:var(--second);transition:width .4s}
+.bar.me i{background:var(--accent)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+details{background:var(--soft);border-radius:14px;padding:12px 14px}
+summary{cursor:pointer;font-weight:700}
+details p{font-size:14px;margin-top:8px}
+footer{font-size:13px;color:var(--muted)}
+@media (max-width:520px){.bar{grid-template-columns:1fr 60px}.bar .track{grid-column:1/-1;order:3}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">A learning project</p>
+    <h1>Real-world statistics in a supermarket</h1>
+    <p class="muted">Albert Heijn Analytics Study: click, drag and compare. <a id="repo" href="https://github.com/">Source code on GitHub</a></p>
+  </header>
+  <p class="notice"><strong>Unofficial.</strong> Not affiliated with, endorsed by or connected to Albert Heijn or Ahold Delhaize.
+    Branches and products come from open data. Shoppers, receipts, stock and costs are <strong>simulated</strong>,
+    so no number here describes the real company.</p>
+
+  <section aria-labelledby="h-flow">
+    <h2 id="h-flow">From data to a decision</h2>
+    <p class="muted small">Select a step.</p>
+    <div class="flow" id="flow"></div>
+    <div class="panel" id="flow-text" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="h-peek">
+    <h2 id="h-peek">Try it: how peeking creates effects out of nothing</h2>
+    <p class="muted small">An offer that does nothing at all, tested 4,000 times. The more often you check and stop at the first
+      "significant" result, the more often you are fooled. Uses the normal approximation of the z-test.</p>
+    <div class="row">
+      <label><span>Times you check: <output id="looks-out">10</output></span><input id="looks" type="range" min="1" max="30" value="10"></label>
+      <label><span>Significance level: <output id="alpha-out">5%</output></span><input id="alpha" type="range" min="1" max="10" value="5"></label>
+    </div>
+    <div class="kpis">
+      <div class="kpi">Checking once<b id="once">–</b><span class="small muted">false alarms</span></div>
+      <div class="kpi">Stopping at the first good check<b id="peek" style="color:var(--bad)">–</b><span class="small muted">false alarms</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-size">
+    <h2 id="h-size">Try it: how many shoppers does an A/B test need?</h2>
+    <div class="row">
+      <label><span>Share who buy today: <output id="base-out"></output></span><input id="base" type="range" min="1" max="40" value="10"></label>
+      <label><span>Smallest lift worth finding: <output id="lift-out"></output></span><input id="lift" type="range" min="5" max="100" step="5" value="20"></label>
+      <label><span>Power: <output id="power-out"></output></span><input id="power" type="range" min="60" max="95" step="5" value="80"></label>
+    </div>
+    <div class="kpis"><div class="kpi">Shoppers per group<b id="size">–</b><span class="small muted">5% significance, two-sided</span></div></div>
+  </section>
+
+  <section aria-labelledby="h-results">
+    <h2 id="h-results">What the models measured</h2>
+    <div class="row" id="result-tabs" role="group" aria-label="Choose a result"></div>
+    <div class="bars" id="bars"></div>
+    <p class="muted small" id="result-note" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="h-cases">
+    <h2 id="h-cases">Fourteen questions, and what can fool you</h2>
+    <div class="row" id="topics" role="group" aria-label="Topic"></div>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <footer>Results come from one run of the project's pipeline on simulated data. Maps and branch data © OpenStreetMap contributors;
+    product data © Open Food Facts contributors.</footer>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+
+// On GitHub Pages (user.github.io/repo/) the source link follows from the address.
+const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : null;
+if (owner) $("repo").href = `https://github.com/${owner}/${location.pathname.split("/")[1]}`;
+
+function choose(box, items, label, show) {
+  items.forEach((item, i) => {
+    const b = el("button", undefined);
+    b.type = "button";
+    label(b, item);
+    b.setAttribute("aria-pressed", String(i === 0));
+    b.onclick = () => { [...box.children].forEach((c) => c.setAttribute("aria-pressed", String(c === b))); show(item); };
+    box.append(b);
+  });
+  show(items[0]);
+}
+
+choose($("flow"), [
+  ["1. Open data", "real", "1,017 store locations and 4,317 products from OpenStreetMap and Open Food Facts; the study uses 12 branches and 53 products. Shelf prices are real for 18 of them and estimated for 35."],
+  ["2. Shoppers", "simulated", "3,600 invented shoppers make 1.6 million receipt lines over two years, with seasons, promotions and habits. No retailer publishes who bought what."],
+  ["3. Models", "statistics", "Demand forecasts with ranges, shopper segments, propensity to buy, price elasticity, regression, tests and time-series methods."],
+  ["4. Decisions", "business", "Next week's flyer, a plan for 12 weeks, order quantities per branch, personal offers and experiment sizes."],
+  ["5. Check", "honesty", "Every model is compared with a simple alternative on data it did not see, and every page says what is assumed."],
+], (b, [name, tag]) => { b.append(name, el("small", tag)); }, ([name, , text]) => { $("flow-text").textContent = text; });
+
+// ---------- statistics ----------
+function inverseNormal(p) { // Acklam's approximation
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  if (p < 0.02425 || p > 0.97575) {
+    const q = Math.sqrt(-2 * Math.log(p < 0.5 ? p : 1 - p));
+    const v = (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+    return p < 0.5 ? v : -v;
+  }
+  const q = p - 0.5, r = q * q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+function randomFrom(seed) { return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function peeking() {
+  const looks = Number($("looks").value), alpha = Number($("alpha").value) / 100;
+  $("looks-out").textContent = looks; $("alpha-out").textContent = `${$("alpha").value}%`;
+  const critical = inverseNormal(1 - alpha / 2), random = randomFrom(7), runs = 4000;
+  const normal = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+  let once = 0, ever = 0;
+  for (let r = 0; r < runs; r++) {
+    let sum = 0, found = false, z = 0;
+    for (let k = 1; k <= looks; k++) { sum += normal(); z = sum / Math.sqrt(k); if (Math.abs(z) > critical) found = true; }
+    if (Math.abs(z) > critical) once++;
+    if (found) ever++;
+  }
+  $("once").textContent = `${(100 * once / runs).toFixed(1)}%`;
+  $("peek").textContent = `${(100 * ever / runs).toFixed(1)}%`;
+}
+function sampleSize() {
+  const p = Number($("base").value) / 100, lift = Number($("lift").value) / 100, power = Number($("power").value) / 100;
+  const q = p * (1 + lift), pooled = (p + q) / 2;
+  const n = Math.ceil(((inverseNormal(0.975) * Math.sqrt(2 * pooled * (1 - pooled)) + inverseNormal(power) * Math.sqrt(p * (1 - p) + q * (1 - q))) / (q - p)) ** 2);
+  $("base-out").textContent = `${$("base").value}%`; $("lift-out").textContent = `+${$("lift").value}%`; $("power-out").textContent = `${$("power").value}%`;
+  $("size").textContent = n.toLocaleString("en-GB");
+}
+["looks", "alpha"].forEach((id) => $(id).addEventListener("input", peeking));
+["base", "lift", "power"].forEach((id) => $(id).addEventListener("input", sampleSize));
+peeking(); sampleSize();
+
+// ---------- measured results ----------
+choose($("result-tabs"), [
+  { name: "Forecast error", unit: "%", note: "WAPE on the last 12 weeks. Lower is better.", rows: [["Gradient boosting model", 16.6, true], ["4-week moving average", 25.6], ["Same as last week", 30.9], ["Same week last year", 31.8]] },
+  { name: "Offer hit rate", unit: "%", note: "Share of shoppers who bought a recommended new product. The learned model's lead over own history is within noise.", rows: [["Learned model", 42.2, true], ["Own history only", 41.0], ["Hand-weighted blend", 39.7], ["Similar products", 18.0], ["Random", 17.0], ["Most popular", 16.2]] },
+  { name: "Promotion uplift", unit: "%", note: "Median extra units by discount, 660 promotion weeks.", rows: [["15% off", 60], ["20% off", 78], ["25% off", 97, true]] },
+  { name: "Promotion margin", unit: "", prefix: "−€", note: "Average margin LOST per promotion week. Deeper discounts sell more and cost more.", rows: [["15% off", 36], ["20% off", 79], ["25% off", 149, true]] },
+], (b, r) => { b.textContent = r.name; }, (r) => {
+  const top = Math.max(...r.rows.map((x) => x[1]));
+  $("bars").replaceChildren(...r.rows.map(([name, value, me]) => {
+    const row = el("div", undefined, me ? "bar me" : "bar");
+    const track = el("span", undefined, "track"), fill = el("i");
+    fill.style.width = `${(100 * value) / top}%`;
+    track.append(fill);
+    row.append(el("span", name), track, el("span", `${r.prefix || ""}${value}${r.unit}`));
+    return row;
+  }));
+  $("result-note").textContent = r.note;
+});
+
+const CASES = [
+  ["Forecasting", "How much will we sell next week?", "Gradient boosted regression with quantiles", "Judge it only on weeks it never saw, against a simple guess."],
+  ["Forecasting", "How far ahead can we trust it?", "Backtesting by horizon", "One average hides that far weeks are worse."],
+  ["Testing", "Did the promotions work?", "Comparison against a baseline", "More units is not more profit; it is not an experiment."],
+  ["Testing", "Would a new offer change behaviour?", "A/B test, power, sample size", "Peeking and stopping early invents effects."],
+  ["Testing", "Do these groups differ?", "t-test, ANOVA, chi-square", "With much data, useless differences become significant."],
+  ["Customers", "What kinds of shoppers are there?", "k-means, silhouette score", "Clusters are summaries, not facts of nature."],
+  ["Customers", "What should we offer each one?", "Propensity classification", "Future information in the inputs makes any model look brilliant."],
+  ["Customers", "Who might stop coming?", "Churn classification, ROC AUC", "When few leave, high accuracy means little."],
+  ["Products", "What is bought together?", "Market basket analysis", "Rare pairs can show a huge lift by luck."],
+  ["Products", "Which products carry the business?", "Pareto and ABC/XYZ", "A small seller may be why somebody visits."],
+  ["Explaining", "How price-sensitive are shoppers?", "Log-log elasticity regression", "Prices cut when demand was high bias the answer."],
+  ["Explaining", "What goes with higher sales?", "Linear regression", "Going together is not causing."],
+  ["Explaining", "Growth, or just the season?", "STL decomposition", "Two years give very few examples of a season."],
+  ["Explaining", "Was yesterday unusual?", "Anomaly detection", "Holidays look like anomalies."],
+];
+choose($("topics"), ["All", ...new Set(CASES.map((c) => c[0]))], (b, t) => { b.textContent = t; }, (topic) => {
+  $("cases").replaceChildren(...CASES.filter((c) => topic === "All" || c[0] === topic).map(([, question, method, trap]) => {
+    const d = el("details");
+    d.append(el("summary", question), el("p", method), el("p", `What can fool you: ${trap}`, "muted"));
+    return d;
+  }));
+});
+</script>
+</body>
+</html>

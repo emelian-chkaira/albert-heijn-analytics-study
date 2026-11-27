@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<title id="t">From data to decisions</title>
+<desc id="d">Open and simulated retail data flows into statistical methods, which flow into business decisions. Four headline results are shown below.</desc>
+<style>
+.bg{fill:#f7f5f1}.card{fill:#fff;stroke:#e9e3d9}.ink{fill:#1d1d1f}.muted{fill:#625d55}.accent{fill:#d9480f}.soft{fill:#ffeede}.softink{fill:#c2410c}
+.sim{fill:#f3efe8}.flow{stroke:#d9480f;stroke-width:3;fill:none;stroke-dasharray:2 10;stroke-linecap:round;animation:run 1.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-24}}
+@media (prefers-color-scheme:dark){.bg{fill:#101113}.card{fill:#1a1c1f;stroke:#313439}.ink{fill:#edebe7}.muted{fill:#a9a49b}.accent{fill:#ff8a3d}.soft{fill:#33231a}.softink{fill:#ffa564}.sim{fill:#24272b}.flow{stroke:#ff8a3d}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<rect class="bg" width="1200" height="600" rx="24"/>
+<text x="34" y="42" class="softink" font-size="15" font-weight="800" letter-spacing="2">OPEN + SIMULATED DATA</text>
+<g>
+<rect class="card" x="30" y="60" width="340" height="86" rx="14"/>
+<text x="50" y="100" class="ink" font-size="20" font-weight="700">12 real branches</text>
+<text x="50" y="122" class="muted" font-size="14">OpenStreetMap</text></g>
+<g>
+<rect class="card" x="30" y="158" width="340" height="86" rx="14"/>
+<text x="50" y="198" class="ink" font-size="20" font-weight="700">53 real products</text>
+<text x="50" y="220" class="muted" font-size="14">Open Food Facts</text></g>
+<g>
+<rect class="sim" x="30" y="256" width="340" height="86" rx="14" stroke-dasharray="6 5" style="stroke:#a9a49b"/>
+<text x="50" y="296" class="ink" font-size="20" font-weight="700">3,600 shoppers</text>
+<text x="50" y="318" class="muted" font-size="14">simulated</text></g>
+<g>
+<rect class="sim" x="30" y="354" width="340" height="86" rx="14" stroke-dasharray="6 5" style="stroke:#a9a49b"/>
+<text x="50" y="394" class="ink" font-size="20" font-weight="700">1.6 M receipt lines</text>
+<text x="50" y="416" class="muted" font-size="14">simulated</text></g>
+<text x="434" y="42" class="softink" font-size="15" font-weight="800" letter-spacing="2">STATISTICS</text>
+<g>
+<rect class="card" x="430" y="60" width="340" height="66" rx="14"/>
+<text x="450" y="90" class="ink" font-size="20" font-weight="700">Forecasting</text>
+<text x="450" y="112" class="muted" font-size="14">boosted trees, quantiles</text></g>
+<g>
+<rect class="card" x="430" y="138" width="340" height="66" rx="14"/>
+<text x="450" y="169" class="ink" font-size="20" font-weight="700">Hypothesis testing</text>
+<text x="450" y="191" class="muted" font-size="14">z, t, ANOVA, chi-square</text></g>
+<g>
+<rect class="card" x="430" y="217" width="340" height="66" rx="14"/>
+<text x="450" y="247" class="ink" font-size="20" font-weight="700">Clustering</text>
+<text x="450" y="269" class="muted" font-size="14">k-means, silhouette</text></g>
+<g>
+<rect class="card" x="430" y="295" width="340" height="66" rx="14"/>
+<text x="450" y="325" class="ink" font-size="20" font-weight="700">Classification</text>
+<text x="450" y="347" class="muted" font-size="14">who buys, who leaves</text></g>
+<g>
+<rect class="card" x="430" y="374" width="340" height="66" rx="14"/>
+<text x="450" y="404" class="ink" font-size="20" font-weight="700">Regression and time series</text>
+<text x="450" y="426" class="muted" font-size="14">elasticity, STL, anomalies</text></g>
+<text x="834" y="42" class="softink" font-size="15" font-weight="800" letter-spacing="2">DECISIONS</text>
+<g>
+<rect class="card" x="830" y="60" width="340" height="86" rx="14"/>
+<text x="850" y="100" class="ink" font-size="20" font-weight="700">Which offers next week?</text>
+<text x="850" y="122" class="muted" font-size="14">flyer and planner</text></g>
+<g>
+<rect class="card" x="830" y="158" width="340" height="86" rx="14"/>
+<text x="850" y="198" class="ink" font-size="20" font-weight="700">How much to order?</text>
+<text x="850" y="220" class="muted" font-size="14">per branch</text></g>
+<g>
+<rect class="card" x="830" y="256" width="340" height="86" rx="14"/>
+<text x="850" y="296" class="ink" font-size="20" font-weight="700">Who gets which offer?</text>
+<text x="850" y="318" class="muted" font-size="14">personal deals</text></g>
+<g>
+<rect class="card" x="830" y="354" width="340" height="86" rx="14"/>
+<text x="850" y="394" class="ink" font-size="20" font-weight="700">Is the effect real?</text>
+<text x="850" y="416" class="muted" font-size="14">A/B experiments</text></g>
+<path class="flow" d="M374 130h52"/>
+<path class="flow" d="M374 250h52"/>
+<path class="flow" d="M374 370h52"/>
+<path class="flow" d="M774 130h52"/>
+<path class="flow" d="M774 250h52"/>
+<path class="flow" d="M774 370h52"/>
+<g><rect class="soft" x="30" y="462" width="270" height="112" rx="16"/>
+<text x="50" y="509" class="accent" font-size="38" font-weight="800">16.6%</text>
+<text x="50" y="537" class="ink" font-size="15" font-weight="600">forecast error (WAPE)</text><text x="50" y="557" class="muted" font-size="14">30.9% for the naive guess</text></g>
+<g><rect class="soft" x="320" y="462" width="270" height="112" rx="16"/>
+<text x="340" y="509" class="accent" font-size="38" font-weight="800">10%</text>
+<text x="340" y="537" class="ink" font-size="15" font-weight="600">of promotion weeks</text><text x="340" y="557" class="muted" font-size="14">earned extra margin</text></g>
+<g><rect class="soft" x="610" y="462" width="270" height="112" rx="16"/>
+<text x="630" y="509" class="accent" font-size="38" font-weight="800">~20%</text>
+<text x="630" y="537" class="ink" font-size="15" font-weight="600">false alarms when you</text><text x="630" y="557" class="muted" font-size="14">peek 10 times at an A/B test</text></g>
+<g><rect class="soft" x="900" y="462" width="270" height="112" rx="16"/>
+<text x="920" y="509" class="accent" font-size="38" font-weight="800">0.92</text>
+<text x="920" y="537" class="ink" font-size="15" font-weight="600">shopper segments recovered</text><text x="920" y="557" class="muted" font-size="14">adjusted Rand index</text></g>
+</svg>

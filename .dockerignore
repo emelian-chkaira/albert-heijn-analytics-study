@@ -1,0 +1,12 @@
+# Keeps the backend image build context small (the context is the whole project folder).
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+frontend
+backend/data
+backend/artifacts
+backend/tests
+backend/.env

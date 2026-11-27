@@ -1,0 +1,19 @@
+/* The tour sits in a full-screen dialog; the dimming comes from the spotlight's huge shadow. */
+.tour { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: hidden; }
+.tour::backdrop { background: transparent; }
+.tour.dim { background: rgba(10, 12, 16, 0.62); }
+.spotlight { position: fixed; border-radius: 14px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 100vmax rgba(10, 12, 16, 0.62); transition: top 0.25s, left 0.25s, width 0.25s, height 0.25s; }
+.tour-card { position: fixed; top: 50%; left: 50%; translate: -50% -50%; width: min(420px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding: 20px; border-radius: 20px; background: var(--surface); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.tour-card.placed { translate: none; }
+.tour-card h2 { font-size: 21px; }
+.tour-brand { display: flex; align-items: center; gap: 10px; }
+.tour-count { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); }
+.tour-stats { font-size: 13px; background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; }
+.tour-dots { display: flex; gap: 5px; }
+.tour-dots i { width: 7px; height: 7px; border-radius: 999px; background: var(--muted-soft); transition: width 0.2s; }
+.tour-dots i.on { width: 20px; background: var(--accent); }
+.tour-actions { display: flex; gap: 8px; }
+.tour-actions span { flex: 1; }
+@media (max-width: 700px) {
+  .tour-card, .tour-card.placed { top: auto !important; left: 14px !important; bottom: 14px; translate: none; max-height: 52dvh; }
+}

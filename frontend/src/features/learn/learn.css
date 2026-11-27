@@ -1,0 +1,9 @@
+.topic-chips button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.case { display: flex; flex-direction: column; gap: 8px; transition: transform 0.15s, box-shadow 0.15s; }
+.case:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(16, 24, 40, 0.1); }
+.case-topic { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.case-method { font-weight: 700; color: var(--accent-text); }
+.case-trap { font-size: 14px; color: var(--muted); }
+.case-fact { font-size: 14px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+.case a { margin-top: auto; font-weight: 700; color: var(--accent-text); }

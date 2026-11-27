@@ -1,0 +1,965 @@
+[
+{
+"code": null,
+"price": 2.19,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": null,
+"price": 1.99,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": null,
+"price": 0.69,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "0400040044000",
+"price": 0.95,
+"currency": "EUR",
+"date": "2024-08-04",
+"discounted": false,
+"price_without_discount": null,
+"city": "Wassenaar"
+},
+{
+"code": "10871826539914317200818",
+"price": 5.25,
+"currency": "EUR",
+"date": "2026-08-16",
+"discounted": false,
+"price_without_discount": null,
+"city": "Lelystad"
+},
+{
+"code": "2237534003292",
+"price": 3.29,
+"currency": "EUR",
+"date": "2026-06-09",
+"discounted": false,
+"price_without_discount": null,
+"city": "Geldrop"
+},
+{
+"code": "2258471001189",
+"price": 1.18,
+"currency": "EUR",
+"date": "2026-06-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Leeuwarden"
+},
+{
+"code": "2258471001189",
+"price": 1.18,
+"currency": "EUR",
+"date": "2026-06-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Leeuwarden"
+},
+{
+"code": "2289635002704",
+"price": 2.7,
+"currency": "EUR",
+"date": "2026-08-28",
+"discounted": false,
+"price_without_discount": null,
+"city": "Geldermalsen"
+},
+{
+"code": "2398954104690",
+"price": 4.69,
+"currency": "EUR",
+"date": "2026-03-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Vlaardingen"
+},
+{
+"code": "3017620422003",
+"price": 3.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "3017620422003",
+"price": 3.59,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "3017620422003",
+"price": 3.59,
+"currency": "EUR",
+"date": "2024-08-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Kamperland"
+},
+{
+"code": "3017620429484",
+"price": 6.89,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "3017620429484",
+"price": 6.89,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "3017620429484",
+"price": 6.89,
+"currency": "EUR",
+"date": "2024-08-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Kamperland"
+},
+{
+"code": "3017620429484",
+"price": 7.85,
+"currency": "EUR",
+"date": "2025-05-01",
+"discounted": false,
+"price_without_discount": null,
+"city": "Oostburg"
+},
+{
+"code": "3184670024201",
+"price": 5.69,
+"currency": "EUR",
+"date": "2025-08-13",
+"discounted": false,
+"price_without_discount": null,
+"city": "Elst"
+},
+{
+"code": "4029764001821",
+"price": 1.69,
+"currency": "EUR",
+"date": "2026-08-20",
+"discounted": false,
+"price_without_discount": null,
+"city": "Geldermalsen"
+},
+{
+"code": "5000112658903",
+"price": 0.79,
+"currency": "EUR",
+"date": "2024-11-08",
+"discounted": false,
+"price_without_discount": null,
+"city": "Tilburg"
+},
+{
+"code": "5000354927911",
+"price": 1.99,
+"currency": "EUR",
+"date": "2026-07-23",
+"discounted": true,
+"price_without_discount": 3.99,
+"city": "Haarlem"
+},
+{
+"code": "50184453",
+"price": 5.79,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "5021991942112",
+"price": 3.69,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "5060088705124",
+"price": 3.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "5060602580862",
+"price": 1.99,
+"currency": "EUR",
+"date": "2025-11-04",
+"discounted": false,
+"price_without_discount": null,
+"city": "Zutphen"
+},
+{
+"code": "5411188111078",
+"price": 2.69,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "5411188136774",
+"price": 2.99,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "5413548015613",
+"price": 2.65,
+"currency": "EUR",
+"date": "2024-08-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Kamperland"
+},
+{
+"code": "5709364101181",
+"price": 1.99,
+"currency": "EUR",
+"date": "2026-09-04",
+"discounted": false,
+"price_without_discount": null,
+"city": "Rotterdam"
+},
+{
+"code": "6411200000990",
+"price": 1.75,
+"currency": "EUR",
+"date": "2024-08-13",
+"discounted": true,
+"price_without_discount": 2.69,
+"city": "Zaandam"
+},
+{
+"code": "6411200000990",
+"price": 1.75,
+"currency": "EUR",
+"date": "2024-08-14",
+"discounted": true,
+"price_without_discount": 2.69,
+"city": "Zaandam"
+},
+{
+"code": "7300400481700",
+"price": 1.75,
+"currency": "EUR",
+"date": "2026-08-24",
+"discounted": true,
+"price_without_discount": null,
+"city": "Delft"
+},
+{
+"code": "7322542530177",
+"price": 2.89,
+"currency": "EUR",
+"date": "2026-04-19",
+"discounted": false,
+"price_without_discount": null,
+"city": "Utrecht"
+},
+{
+"code": "7394376618420",
+"price": 1.39,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "7394376620768",
+"price": 2.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8000500150245",
+"price": 3.69,
+"currency": "EUR",
+"date": "2025-05-01",
+"discounted": false,
+"price_without_discount": null,
+"city": "Oostburg"
+},
+{
+"code": "8000500179864",
+"price": 5.09,
+"currency": "EUR",
+"date": "2024-08-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Kamperland"
+},
+{
+"code": "8000500179864",
+"price": 5.89,
+"currency": "EUR",
+"date": "2025-05-01",
+"discounted": false,
+"price_without_discount": null,
+"city": "Oostburg"
+},
+{
+"code": "8005110005381",
+"price": 1.45,
+"currency": "EUR",
+"date": "2025-02-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Amsterdam"
+},
+{
+"code": "8006530206488",
+"price": 2.89,
+"currency": "EUR",
+"date": "2026-04-19",
+"discounted": false,
+"price_without_discount": null,
+"city": "Utrecht"
+},
+{
+"code": "80135463",
+"price": 2.99,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "80135463",
+"price": 2.99,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "80135463",
+"price": 2.99,
+"currency": "EUR",
+"date": "2024-08-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Kamperland"
+},
+{
+"code": "80135463",
+"price": 3.39,
+"currency": "EUR",
+"date": "2025-05-01",
+"discounted": false,
+"price_without_discount": null,
+"city": "Oostburg"
+},
+{
+"code": "8076809545457",
+"price": 3.79,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8700216420969",
+"price": 2.89,
+"currency": "EUR",
+"date": "2026-04-19",
+"discounted": false,
+"price_without_discount": null,
+"city": "Utrecht"
+},
+{
+"code": "8710398535047",
+"price": 4.38,
+"currency": "EUR",
+"date": "2026-08-03",
+"discounted": false,
+"price_without_discount": null,
+"city": "Amsterdam"
+},
+{
+"code": "8710400013433",
+"price": 1.59,
+"currency": "EUR",
+"date": "2025-02-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Vleuten"
+},
+{
+"code": "8710400084730",
+"price": 1.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8710400131472",
+"price": 3.89,
+"currency": "EUR",
+"date": "2026-01-17",
+"discounted": false,
+"price_without_discount": null,
+"city": "Goes"
+},
+{
+"code": "8710400376590",
+"price": 4.19,
+"currency": "EUR",
+"date": "2026-01-17",
+"discounted": false,
+"price_without_discount": null,
+"city": "Goes"
+},
+{
+"code": "8710400510550",
+"price": 1.29,
+"currency": "EUR",
+"date": "2025-02-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Vleuten"
+},
+{
+"code": "8710472003097",
+"price": 2.99,
+"currency": "EUR",
+"date": "2025-11-17",
+"discounted": false,
+"price_without_discount": null,
+"city": "Amsterdam"
+},
+{
+"code": "8710496979125",
+"price": 2.65,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8710912300380",
+"price": 3.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8710946476938",
+"price": 5.99,
+"currency": "EUR",
+"date": "2026-01-17",
+"discounted": false,
+"price_without_discount": null,
+"city": "Goes"
+},
+{
+"code": "8711183001204",
+"price": 3.99,
+"currency": "EUR",
+"date": "2026-01-17",
+"discounted": false,
+"price_without_discount": null,
+"city": "Goes"
+},
+{
+"code": "87146721",
+"price": 1.19,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8715600243291",
+"price": 1.75,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8715600243390",
+"price": 2.39,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8715700124209",
+"price": 3.89,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8717931904513",
+"price": 2.29,
+"currency": "EUR",
+"date": "2025-08-29",
+"discounted": false,
+"price_without_discount": null,
+"city": "Heerlen"
+},
+{
+"code": "8717982007737",
+"price": 2.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718215837589",
+"price": 2.29,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718265498280",
+"price": 2.79,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718265821699",
+"price": 4.75,
+"currency": "EUR",
+"date": "2025-12-03",
+"discounted": false,
+"price_without_discount": null,
+"city": "Enschede"
+},
+{
+"code": "8718265838628",
+"price": 2.99,
+"currency": "EUR",
+"date": "2026-01-17",
+"discounted": false,
+"price_without_discount": null,
+"city": "Aalten"
+},
+{
+"code": "8718700498100",
+"price": 1.69,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718906083127",
+"price": 2.39,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718906865150",
+"price": 2.79,
+"currency": "EUR",
+"date": "2024-03-31",
+"discounted": false,
+"price_without_discount": null,
+"city": "Capelle aan den IJssel"
+},
+{
+"code": "8718906914575",
+"price": 2.99,
+"currency": "EUR",
+"date": "2025-01-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Doetinchem"
+},
+{
+"code": "8718906975859",
+"price": 2.39,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907056274",
+"price": 1.75,
+"currency": "EUR",
+"date": "2024-11-08",
+"discounted": false,
+"price_without_discount": null,
+"city": "Tilburg"
+},
+{
+"code": "8718907382069",
+"price": 4.99,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907458658",
+"price": 0.79,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907458658",
+"price": 0.75,
+"currency": "EUR",
+"date": "2025-02-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Vleuten"
+},
+{
+"code": "8718907520485",
+"price": 1.45,
+"currency": "EUR",
+"date": "2026-08-24",
+"discounted": false,
+"price_without_discount": null,
+"city": "Haarlem"
+},
+{
+"code": "8718907549035",
+"price": 2.09,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907642576",
+"price": 0.59,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907756938",
+"price": 0.29,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907768016",
+"price": 1.39,
+"currency": "EUR",
+"date": "2026-08-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Lennisheuvel"
+},
+{
+"code": "8718907787963",
+"price": 2.99,
+"currency": "EUR",
+"date": "2024-02-03",
+"discounted": false,
+"price_without_discount": null,
+"city": "Oostburg"
+},
+{
+"code": "8718907824637",
+"price": 1.59,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907824828",
+"price": 1.69,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907825269",
+"price": 4.99,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907825542",
+"price": 1.99,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907832052",
+"price": 3.79,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907840132",
+"price": 2.99,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907845021",
+"price": 2.09,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907855143",
+"price": 2.49,
+"currency": "EUR",
+"date": "2026-09-20",
+"discounted": false,
+"price_without_discount": null,
+"city": "Zeist"
+},
+{
+"code": "8718907855266",
+"price": 2.39,
+"currency": "EUR",
+"date": "2025-05-30",
+"discounted": false,
+"price_without_discount": null,
+"city": "Arnhem"
+},
+{
+"code": "8718907866071",
+"price": 2.49,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8718907983204",
+"price": 2.69,
+"currency": "EUR",
+"date": "2024-08-31",
+"discounted": false,
+"price_without_discount": null,
+"city": "Amsterdam"
+},
+{
+"code": "8718907992282",
+"price": 2.79,
+"currency": "EUR",
+"date": "2024-08-31",
+"discounted": false,
+"price_without_discount": null,
+"city": "Amsterdam"
+},
+{
+"code": "8719189240177",
+"price": 4.99,
+"currency": "EUR",
+"date": "2024-12-01",
+"discounted": false,
+"price_without_discount": null,
+"city": "Schellingwoude"
+},
+{
+"code": "8719587050484",
+"price": 1.59,
+"currency": "EUR",
+"date": "2026-01-30",
+"discounted": false,
+"price_without_discount": null,
+"city": "Gouda"
+},
+{
+"code": "8719587085073",
+"price": 0.79,
+"currency": "EUR",
+"date": "2026-09-27",
+"discounted": false,
+"price_without_discount": null,
+"city": "Amsterdam"
+},
+{
+"code": "8719587163726",
+"price": 0.99,
+"currency": "EUR",
+"date": "2026-04-19",
+"discounted": false,
+"price_without_discount": null,
+"city": "Utrecht"
+},
+{
+"code": "8719587330524",
+"price": 1.65,
+"currency": "EUR",
+"date": "2026-11-08",
+"discounted": true,
+"price_without_discount": 5.5,
+"city": "Rotterdam"
+},
+{
+"code": "8720182597274",
+"price": 0.95,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8720256082323",
+"price": 3.89,
+"currency": "EUR",
+"date": "2024-04-26",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8720600616303",
+"price": 3.09,
+"currency": "EUR",
+"date": "2025-02-03",
+"discounted": false,
+"price_without_discount": null,
+"city": "Franeker"
+},
+{
+"code": "8720604472462",
+"price": 1.65,
+"currency": "EUR",
+"date": "2024-05-02",
+"discounted": false,
+"price_without_discount": null,
+"city": "Ede"
+},
+{
+"code": "8720604474435",
+"price": 2.89,
+"currency": "EUR",
+"date": "2025-09-03",
+"discounted": false,
+"price_without_discount": null,
+"city": "Apeldoorn"
+},
+{
+"code": "8721325594044",
+"price": 1.99,
+"currency": "EUR",
+"date": "2026-01-29",
+"discounted": true,
+"price_without_discount": 3.99,
+"city": "Haarlem"
+},
+{
+"code": "8721325594082",
+"price": 1.99,
+"currency": "EUR",
+"date": "2026-01-29",
+"discounted": true,
+"price_without_discount": 3.99,
+"city": "Haarlem"
+},
+{
+"code": "8723400795087",
+"price": 2.59,
+"currency": "EUR",
+"date": "2025-02-28",
+"discounted": false,
+"price_without_discount": null,
+"city": "Almere"
+}
+]

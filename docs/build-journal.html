@@ -1,0 +1,1312 @@
+<title>Albert Heijn Analytics Study Build Journal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky chapter tracker on the left, one long readable column of chapters on the right. */
+:root {
+  --bg: #f4f6f7; --surface: #ffffff; --ink: #17212b; --muted: #5d6b78; --line: #dfe4e8;
+  --accent: #0f766e; --accent-soft: #d6ece9; --warn: #a15c07; --warn-soft: #fdf0d5;
+  --bad: #b42318; --bad-soft: #fde7e4; --code-bg: #eef1f3; --info: #1d4ed8; --info-soft: #e1e9fd;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9aa8b5; --line: #2b3843;
+  --accent: #4fd1c5; --accent-soft: #16383a; --warn: #f0b34e; --warn-soft: #3a2c12;
+  --bad: #ff8f85; --bad-soft: #40201d; --code-bg: #0f161c; --info: #93b4ff; --info-soft: #1b2a4a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9aa8b5; --line: #2b3843;
+  --accent: #4fd1c5; --accent-soft: #16383a; --warn: #f0b34e; --warn-soft: #3a2c12;
+  --bad: #ff8f85; --bad-soft: #40201d; --code-bg: #0f161c; --info: #93b4ff; --info-soft: #1b2a4a; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 36px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.02em; }
+h2 { font-size: 22px; }
+h3 { font-size: 15px; font-family: var(--body); font-weight: 600; margin-top: 6px; }
+p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); }
+code { font: 0.86em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { font: 13px/1.55 var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 0; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.lede { color: var(--muted); max-width: 70ch; margin-top: 10px; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 26px; border-block: 1px solid var(--line); }
+.facts div { padding: 14px 16px 14px 0; }
+.facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.facts dd { font: 600 22px var(--display); font-variant-numeric: tabular-nums; }
+.facts small { display: block; font: 400 12px var(--body); color: var(--muted); }
+
+.cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; margin-top: 36px; align-items: start; }
+.tracker { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); font-size: 14px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.tracker h2 { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 14px 0 6px; }
+.tracker h2:first-child { margin-top: 0; }
+.tracker ol { list-style: none; padding: 0; gap: 0; border-left: 2px solid var(--line); }
+.tracker a { display: flex; gap: 8px; align-items: baseline; padding: 4px 0 4px 14px; margin-left: -2px; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; }
+.tracker a:hover, .tracker a:focus-visible { border-left-color: var(--accent); color: var(--accent); outline: none; }
+.tracker .n { font: 12px var(--mono); color: var(--muted); min-width: 18px; }
+.tracker .st { margin-left: auto; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 999px; white-space: nowrap; }
+.st.part { background: var(--warn-soft); color: var(--warn); }
+
+.steps { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.part-title { font: 600 13px var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-top: 14px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+.step > header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.step .num { font: 500 13px var(--mono); color: var(--accent); }
+.step p, .step li { max-width: 74ch; }
+.files { font-size: 13px; color: var(--muted); }
+.lbl { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: -6px; }
+.note { border-radius: 8px; padding: 10px 14px; font-size: 14.5px; }
+.note.why { background: var(--accent-soft); }
+.note.fix { background: var(--warn-soft); }
+.note.open { background: var(--bad-soft); }
+.note.flutter { background: var(--info-soft); }
+.note b { font-weight: 600; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-variant-numeric: tabular-nums; }
+td.r, th.r { text-align: right; }
+tr.hi td { font-weight: 600; color: var(--accent); }
+
+@media (max-width: 860px) {
+  .cols { grid-template-columns: 1fr; gap: 24px; }
+  .tracker { position: static; max-height: none; }
+  .tracker ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); border-left: 0; }
+  .step { padding: 18px 16px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Albert Heijn Analytics Study: how it was built</h1>
+    <p class="lede"><b>Chapters 1 to 22 describe the current code and numbers (12 Albert Heijn branches, 3,600 shoppers). Where a chapter changed since the first version, it says so. Part 5 (chapters 23 to 31) tells the story of that second version.</b> A complete walk-through for someone who knows mobile development but has never built a backend or a web frontend. Every chapter says what was done, the exact command to type, what you should see, and why it is done that way. Follow it top to bottom and you can rebuild the project yourself.</p>
+    <dl class="facts">
+      <div><dt>Branches</dt><dd>12 real<small>of 1,017 Albert Heijn in OpenStreetMap</small></dd></div>
+      <div><dt>Products</dt><dd>53 real<small>18 with a real shelf price</small></dd></div>
+      <div><dt>Forecast error</dt><dd>16.6%<small>best baseline 25.6%</small></dd></div>
+      <div><dt>Offer hit rate</dt><dd>42.2%<small>bestsellers 16.2%</small></dd></div>
+      <div><dt>Backend tests</dt><dd>171 pass<small>architecture rules included</small></dd></div>
+    </dl>
+  </header>
+
+  <div class="cols">
+    <nav class="tracker" aria-label="Chapters">
+      <h2>Foundations</h2>
+      <ol>
+        <li><a href="#c1"><span class="n">1</span>The big picture</a></li>
+        <li><a href="#c2"><span class="n">2</span>The terminal</a></li>
+        <li><a href="#c3"><span class="n">3</span>The tools</a></li>
+        <li><a href="#c4"><span class="n">4</span>The architecture</a></li>
+      </ol>
+      <h2>Backend</h2>
+      <ol>
+        <li><a href="#c5"><span class="n">5</span>Create the project</a></li>
+        <li><a href="#c6"><span class="n">6</span>Real Albert Heijn data</a></li>
+        <li><a href="#c7"><span class="n">7</span>The database</a></li>
+        <li><a href="#c8"><span class="n">8</span>Simulated shoppers</a></li>
+        <li><a href="#c9"><span class="n">9</span>Forecasting</a></li>
+        <li><a href="#c10"><span class="n">10</span>Segmentation</a></li>
+        <li><a href="#c11"><span class="n">11</span>Personal offers</a></li>
+        <li><a href="#c12"><span class="n">12</span>Run the pipeline</a></li>
+        <li><a href="#c13"><span class="n">13</span>The web API</a></li>
+        <li><a href="#c14"><span class="n">14</span>Tests and linting</a></li>
+      </ol>
+      <h2>Frontend</h2>
+      <ol>
+        <li><a href="#c15"><span class="n">15</span>Create the project</a></li>
+        <li><a href="#c16"><span class="n">16</span>React for Flutter people</a></li>
+        <li><a href="#c17"><span class="n">17</span>Feature folders</a></li>
+        <li><a href="#c18"><span class="n">18</span>Run and check</a></li>
+      </ol>
+      <h2>Shipping</h2>
+      <ol>
+        <li><a href="#c19"><span class="n">19</span>Docker<span class="st part">untested</span></a></li>
+        <li><a href="#c20"><span class="n">20</span>Git and GitHub<span class="st part">yours</span></a></li>
+        <li><a href="#c21"><span class="n">21</span>Rebuild from zero</a></li>
+        <li><a href="#c22"><span class="n">22</span>Words to know</a></li>
+      </ol>
+      <h2>Version 2</h2>
+      <ol>
+        <li><a href="#c23"><span class="n">23</span>What changed</a></li>
+        <li><a href="#c24"><span class="n">24</span>Twelve branches</a></li>
+        <li><a href="#c25"><span class="n">25</span>A learned offer model</a></li>
+        <li><a href="#c26"><span class="n">26</span>The weekly flyer</a></li>
+        <li><a href="#c27"><span class="n">27</span>Two new React pages</a></li>
+        <li><a href="#c28"><span class="n">28</span>Rebuilding after changes</a></li>
+        <li><a href="#c29"><span class="n">29</span>Browsing the dataset</a></li>
+        <li><a href="#c30"><span class="n">30</span>Search by meaning (RAG, step 1)</a></li>
+        <li><a href="#c31"><span class="n">31</span>Light and dark mode</a></li>
+      </ol>
+    </nav>
+
+    <main class="steps">
+
+      <p class="part-title">Part 1 · Foundations</p>
+
+      <section class="step" id="c1">
+        <header><span class="num">Chapter 1</span><h2>The big picture</h2></header>
+        <p>The project is three programs that share one database.</p>
+        <pre><code>  1. PIPELINE  (Python, runs once)      2. API  (Python, runs all the time)     3. WEB APP  (runs in the browser)
+  reads public data, simulates          answers questions over HTTP:            asks the API, draws charts
+  shoppers, trains models,              "give me the forecast for               and tables
+  writes result tables                   store 1, product 8"
+            │                                      ▲                                      │
+            ▼                                      │  SQL                                 │  HTTP + JSON
+        ┌──────────────────── DATABASE ────────────┘◄─────────────────────────────────────┘
+        └── 16 tables in one SQLite file (or PostgreSQL in Docker)</code></pre>
+        <ul>
+          <li><b>Backend</b> means programs 1 and 2: code that runs on a server, owns the data and the logic.</li>
+          <li><b>Frontend</b> means program 3: code that runs on the user's device and shows things. A Flutter app is a frontend.</li>
+          <li><b>Database</b>: where data lives between runs. Programs come and go; the tables stay.</li>
+          <li><b>API</b>: the menu of questions the backend agrees to answer. The frontend can only ask what is on the menu.</li>
+        </ul>
+        <div class="note why"><b>Why split pipeline and API?</b> Training a model takes seconds to minutes. A user will not wait that long for a page. So the slow work happens once, results are saved in tables, and the API only reads tables. Every page loads in milliseconds.</div>
+        <p>What the product does: it forecasts how much each store will sell of each product, groups customers by how they shop, and prepares personal offers. The stores and products are real Albert Heijn data from public sources. The shoppers are simulated, because no supermarket publishes who bought what.</p>
+      </section>
+
+      <section class="step" id="c2">
+        <header><span class="num">Chapter 2</span><h2>The terminal</h2></header>
+        <p>Backend work happens in a terminal: a window where you type a command, press Enter, and read the answer. On a Mac open the app called Terminal. A command is a program name followed by options.</p>
+        <div class="tw"><table>
+          <tr><th>Command</th><th>Meaning</th></tr>
+          <tr><td><code>pwd</code></td><td>"Print working directory": which folder am I in?</td></tr>
+          <tr><td><code>ls</code></td><td>List the files in this folder. <code>ls -la</code> also shows hidden files (names that start with a dot).</td></tr>
+          <tr><td><code>cd backend</code></td><td>Change directory: go into the folder <code>backend</code>. <code>cd ..</code> goes one level up.</td></tr>
+          <tr><td><code>mkdir docs</code></td><td>Make a new folder.</td></tr>
+          <tr><td><code>cat README.md</code></td><td>Print a file's content.</td></tr>
+          <tr><td><code>Ctrl + C</code></td><td>Stop the program that is running (for example a server).</td></tr>
+          <tr><td><code>↑</code> arrow</td><td>Bring back the previous command.</td></tr>
+        </table></div>
+        <p>Three rules that save time:</p>
+        <ul>
+          <li><b>Most commands act on the current folder.</b> If a command says "file not found", run <code>pwd</code> first. Backend commands in this guide run inside <code>backend/</code>, frontend commands inside <code>frontend/</code>.</li>
+          <li><b>A folder name with a space needs quotes.</b> Your project is under a folder called <code>My IT</code>, so write <code>cd "My IT"</code>.</li>
+          <li><b>A server keeps the terminal busy.</b> While the API runs you cannot type in that window. Open a second terminal window for the frontend, a third for experiments.</li>
+        </ul>
+        <p class="lbl">Go to the project</p>
+        <pre><code>cd ~/"My IT"/ai-fullstack-portfolio/01-demand-forecasting-dashboard
+ls</code></pre>
+        <p class="lbl">You see</p>
+        <pre><code>README.md  backend  docker-compose.yml  docs  frontend</code></pre>
+        <p><code>~</code> means your home folder.</p>
+      </section>
+
+      <section class="step" id="c3">
+        <header><span class="num">Chapter 3</span><h2>The tools</h2></header>
+        <p>Each tool has one job. Check that each is installed by asking for its version.</p>
+        <div class="tw"><table>
+          <tr><th>Tool</th><th>Job</th><th>Check</th><th>On this Mac</th></tr>
+          <tr><td>Python</td><td>The backend language</td><td><code>python3 --version</code></td><td>3.14 (the project uses 3.12, see below)</td></tr>
+          <tr><td>uv</td><td>Installs Python itself and Python packages, runs programs in the right environment. Like <code>flutter pub</code> plus an SDK manager.</td><td><code>uv --version</code></td><td>0.13</td></tr>
+          <tr><td>Node.js</td><td>Runs JavaScript outside a browser. Needed to build the frontend.</td><td><code>node --version</code></td><td>24</td></tr>
+          <tr><td>npm</td><td>Installs JavaScript packages. Comes with Node. Like <code>flutter pub</code>.</td><td><code>npm --version</code></td><td>11</td></tr>
+          <tr><td>sqlite3</td><td>Lets you look inside the database file. Comes with macOS.</td><td><code>sqlite3 --version</code></td><td>installed</td></tr>
+          <tr><td>Docker</td><td>Runs the whole system in containers (chapter 19)</td><td><code>docker --version</code></td><td>installed (29.1)</td></tr>
+          <tr><td>git</td><td>Version history (chapter 20)</td><td><code>git --version</code></td><td>installed</td></tr>
+        </table></div>
+        <p>To install on a new machine: uv from <code>docs.astral.sh/uv</code>, Node.js from <code>nodejs.org</code>, Docker Desktop from <code>docker.com</code>.</p>
+        <div class="note why"><b>Why Python 3.12 when 3.14 is installed?</b> Data-science packages are compiled for specific Python versions and the newest version is often not supported yet. The file <code>backend/.python-version</code> contains <code>3.12</code>; uv reads it and downloads that version by itself. Your system Python is never touched.</div>
+      </section>
+
+      <section class="step" id="c4">
+        <header><span class="num">Chapter 4</span><h2>The architecture</h2></header>
+        <p>The first version of this project was a simple flow: a few files that read data, train, and serve. That works for a demo. Companies organise code differently because many people change it for years. This version uses two ideas together.</p>
+        <h3>Idea 1: organise by feature</h3>
+        <p>Everything about forecasting lives in one folder, everything about offers in another. To change how offers work you open one folder, not five.</p>
+        <pre><code>backend/grocery/
+  shared/                 config, database plumbing, error types
+  features/
+    catalog/              real stores and products from open data
+    sales/                receipts and weekly sales
+    forecasting/          features, model, backtest, stock risk, what-if
+    segmentation/         customer behaviour, clustering, names
+    offers/               affinity, offer rules, offline test
+    customers/            read-only customer screens
+    overview/             read-only headline numbers
+  pipeline/run.py         wires everything for the batch job
+  api/app.py              wires everything for the web API</code></pre>
+        <h3>Idea 2: four layers inside each feature (clean architecture)</h3>
+        <div class="tw"><table>
+          <tr><th>Layer</th><th>What goes in it</th><th>May import</th><th>Example in forecasting</th></tr>
+          <tr><td><code>domain/</code></td><td>Business rules as plain functions. No database, no web, no files.</td><td>Python, numpy, pandas</td><td>"Under 2 weeks of cover is a stock-out risk"</td></tr>
+          <tr><td><code>application/</code></td><td>Use cases (one job each) and ports (interfaces the use case needs)</td><td>domain</td><td><code>BacktestForecast</code>, the <code>DemandModel</code> port</td></tr>
+          <tr><td><code>infrastructure/</code></td><td>Adapters: the real implementations of the ports. SQL, scikit-learn, files, HTTP clients.</td><td>domain, application</td><td><code>GradientBoostingDemandModel</code>, <code>SqlForecastQueries</code></td></tr>
+          <tr><td><code>api/</code></td><td>HTTP endpoints and the shapes of requests and responses</td><td>application</td><td><code>GET /api/forecast/series</code></td></tr>
+        </table></div>
+        <p><b>The dependency rule:</b> imports point inward only. The domain knows nothing about the outside world. Infrastructure knows the domain, never the other way round.</p>
+        <h3>Ports and adapters, in one example</h3>
+        <pre><code># application/ports.py : the PORT. "I need something that can give me receipts."
+class ShopperSource(Protocol):
+    def load(self, stores, products) -&gt; SalesData: ...
+
+# infrastructure/simulated_shoppers.py : an ADAPTER. One way to satisfy the port.
+class SimulatedShoppers:
+    def load(self, stores, products) -&gt; SalesData:
+        ...simulate 3,600 shoppers...
+
+# application/load_sales.py : the USE CASE. It only knows the port.
+class LoadSales:
+    def __init__(self, source: ShopperSource): self._source = source
+    def execute(self, stores, products): ...self._source.load(stores, products)...
+
+# pipeline/run.py : the COMPOSITION ROOT. The one place that picks the adapter.
+sales = LoadSales(SimulatedShoppers(config)).execute(catalog.stores, catalog.products)</code></pre>
+        <p>If Albert Heijn gave you real receipts tomorrow, you would write a class <code>CsvShoppers</code> with the same <code>load</code> method and change one line in <code>pipeline/run.py</code>. Forecasting, segmentation, offers, the API and the frontend would not change. The same holds for the model (swap scikit-learn for LightGBM) and the database.</p>
+        <p>Handing a class the things it needs through <code>__init__</code>, instead of letting it create them, is called <b>dependency injection</b>.</p>
+        <div class="note flutter"><b>In Flutter terms.</b> This is the same layering as a clean-architecture Flutter app: <code>domain</code> = entities and rules, <code>application</code> = use cases and repository interfaces, <code>infrastructure</code> = repository implementations and data sources, <code>api</code> = the presentation layer (here HTTP instead of widgets). The composition root is what <code>get_it</code> or a Riverpod provider setup does.</div>
+        <div class="note why"><b>A rule nobody checks gets broken.</b> <code>backend/tests/test_architecture.py</code> opens every Python file, reads its imports, and fails if a layer imports something it must not. One import of <code>sqlalchemy</code> in a domain file fails the build. This is the detail that shows the structure is real.</div>
+        <h3>Two honest simplifications</h3>
+        <ul>
+          <li>Layers exchange pandas tables (DataFrames), not lists of small objects. For data and ML work this is normal and much faster. Strict clean architecture would wrap every row in a class.</li>
+          <li>The screens read through "query" classes that go straight from SQL to the response, without passing through domain objects. Reading and writing are separated on purpose (the idea is called CQRS). Each feature writes only its own tables; read queries may join tables from several features.</li>
+        </ul>
+      </section>
+
+      <p class="part-title">Part 2 · Backend</p>
+
+      <section class="step" id="c5">
+        <header><span class="num">Chapter 5</span><h2>Create the backend project</h2></header>
+        <p class="files">Result: <code>backend/pyproject.toml</code>, <code>.python-version</code>, <code>uv.lock</code>, <code>.env.example</code>, and <code>.gitignore</code> in the project root</p>
+        <p>To start a backend from nothing you would type:</p>
+        <pre><code>mkdir backend
+cd backend
+uv init --python 3.12
+uv add fastapi "uvicorn[standard]" sqlalchemy "psycopg[binary]" pydantic-settings pandas numpy scikit-learn joblib
+uv add --dev pytest httpx ruff</code></pre>
+        <div class="tw"><table>
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td><code>uv init</code></td><td>Creates <code>pyproject.toml</code> (the project's description, like <code>pubspec.yaml</code>) and <code>.python-version</code>.</td></tr>
+          <tr><td><code>uv add …</code></td><td>Downloads packages into a hidden folder <code>.venv</code>, writes their names into <code>pyproject.toml</code> and their exact versions into <code>uv.lock</code> (like <code>pubspec.lock</code>).</td></tr>
+          <tr><td><code>uv add --dev …</code></td><td>Packages needed only while developing (testing, linting), not when the app runs.</td></tr>
+        </table></div>
+        <p>In this project the files already exist, so you only need:</p>
+        <pre><code>cd backend
+uv sync</code></pre>
+        <p><code>uv sync</code> reads <code>uv.lock</code> and installs exactly those versions. Anyone who clones the project gets the same environment.</p>
+        <h3>What each package is for</h3>
+        <div class="tw"><table>
+          <tr><th>Package</th><th>Job</th></tr>
+          <tr><td>fastapi</td><td>The web framework: turns Python functions into HTTP endpoints</td></tr>
+          <tr><td>uvicorn</td><td>The web server that runs a FastAPI app</td></tr>
+          <tr><td>sqlalchemy</td><td>Talks to the database from Python</td></tr>
+          <tr><td>psycopg</td><td>The driver SQLAlchemy uses for PostgreSQL</td></tr>
+          <tr><td>pydantic-settings</td><td>Reads configuration from environment variables</td></tr>
+          <tr><td>pandas, numpy</td><td>Tables and number crunching</td></tr>
+          <tr><td>scikit-learn</td><td>Machine-learning models</td></tr>
+          <tr><td>joblib</td><td>Saves a trained model to a file</td></tr>
+          <tr><td>pytest, httpx</td><td>Testing, and calling the API inside tests</td></tr>
+          <tr><td>ruff</td><td>Linter and formatter (like <code>dart analyze</code> and <code>dart format</code>)</td></tr>
+        </table></div>
+        <h3>Running things</h3>
+        <p>Always put <code>uv run</code> in front. It runs the command inside the project's environment, so the right Python and packages are used.</p>
+        <pre><code>uv run python -m grocery.pipeline.run     # run a module
+uv run pytest                             # run the tests
+uv run uvicorn grocery.api.app:app        # start the API</code></pre>
+        <p><code>python -m grocery.pipeline.run</code> means "run the file <code>grocery/pipeline/run.py</code> as a program". Dots in a module name are folders. A folder becomes importable when it contains a file called <code>__init__.py</code> (it can be empty), which is why those files are everywhere.</p>
+        <h3>Configuration</h3>
+        <p><code>grocery/shared/config.py</code> defines the settings with defaults: database location, model folder, open-data folder, allowed web origins. Any of them can be overridden without touching code, either with an environment variable or with a line in a file called <code>backend/.env</code>:</p>
+        <pre><code>DATABASE_URL=postgresql+psycopg://grocery:grocery@localhost:5432/grocery</code></pre>
+        <p><code>.env</code> is listed in <code>.gitignore</code> because real settings often contain passwords. <code>.env.example</code> shows which settings exist without real values and is safe to commit.</p>
+      </section>
+
+      <section class="step" id="c6">
+        <header><span class="num">Chapter 6</span><h2>Real Albert Heijn data</h2></header>
+        <p class="files">Files: <code>backend/open_data/*.json</code>, <code>features/catalog/infrastructure/open_data_client.py</code>, <code>snapshot_source.py</code>, <code>features/catalog/domain/assortment.py</code></p>
+        <h3>What I searched for and what exists</h3>
+        <div class="tw"><table>
+          <tr><th>Wanted</th><th>Found</th></tr>
+          <tr><td>Receipts per customer from Albert Heijn</td><td>Nothing public. No retailer publishes this.</td></tr>
+          <tr><td>Product prices from the Albert Heijn web shop</td><td>Only commercial scrapers. Scraping a shop can break its terms of use, so I did not use them.</td></tr>
+          <tr><td>Store locations</td><td><b>OpenStreetMap</b>: 1,017 Albert Heijn supermarkets in the Netherlands, with address and coordinates.</td></tr>
+          <tr><td>Product catalogue</td><td><b>Open Food Facts</b>: 4,317 products that volunteers recorded as sold at Albert Heijn, with barcode, brand, size, categories, Nutri-Score.</td></tr>
+          <tr><td>Real shelf prices</td><td><b>Open Prices</b> (same organisation): 107 price observations from 41 Albert Heijn stores.</td></tr>
+          <tr><td>Real household receipts from any supermarket</td><td>dunnhumby "The Complete Journey": 2,500 US households, 2 years. Needs a manual download. A good next step.</td></tr>
+        </table></div>
+        <p>Decision: real stores, real products, real prices where they exist, simulated shoppers.</p>
+        <h3>What an API call looks like</h3>
+        <p>These sources are web APIs: you request a web address and get data back as JSON (text made of <code>{"key": value}</code> pairs and <code>[lists]</code>). <code>curl</code> is the terminal program for making such requests. Try one:</p>
+        <pre><code>curl -s -G "https://search.openfoodfacts.org/search" \
+  --data-urlencode 'q=stores:"Albert Heijn"' \
+  --data-urlencode "page_size=2" \
+  --data-urlencode "fields=code,product_name,brands,quantity"</code></pre>
+        <p><code>-s</code> hides the progress bar, <code>-G</code> sends the values as part of the address, <code>\</code> continues the command on the next line. The answer contains <code>"count": 4317</code> and two products.</p>
+        <h3>Download once, keep a snapshot</h3>
+        <pre><code>uv run python -m grocery.features.catalog.infrastructure.open_data_client</code></pre>
+        <pre><code>Fetching stores...
+  saved 1017 rows to stores.json
+Fetching products...
+  products: page 10/44
+  ...
+  saved 4317 rows to products.json
+Fetching prices...
+  prices: 107 from 41 stores
+  saved 107 rows to prices.json</code></pre>
+        <p>You do not need to run this. The three files are already in <code>backend/open_data/</code> and are part of the repository.</p>
+        <div class="note why"><b>Why snapshots?</b> If the app downloaded data on every run it would break whenever a free service is slow, and two runs could give different results. A saved copy makes every run identical and works offline. The licences require naming the sources; that is done in <code>open_data/README.md</code>.</div>
+        <div class="note fix"><b>What went wrong.</b> The first download failed twice: the main Open Food Facts search answered "504 Gateway Time-out" and OpenStreetMap answered "502 Bad Gateway". Free public services are often busy. Fixes: use Open Food Facts' separate search service, and make the script retry up to four times with a growing pause.</div>
+        <h3>From 4,317 messy products to an assortment of 53</h3>
+        <p>Volunteer data is uneven: missing names, duplicates, odd entries. A category manager would not analyse everything; they define an assortment. <code>assortment.py</code> does that with rules:</p>
+        <ol>
+          <li>A list of 53 <b>slots</b>: "one semi-skimmed milk, one wholemeal bread, one tofu…". Each slot has a category, Dutch words or category tags that identify it, words that disqualify a product, a reference price and a season.</li>
+          <li>For each slot, every matching product is scored: a real recorded price wins first, then Albert Heijn's own brand, then having a size, then a known Nutri-Score, then a shorter name. The best one fills the slot.</li>
+          <li>The price is the median recorded shelf price if there is one, otherwise the slot's reference price, and the product is flagged <code>estimated</code>.</li>
+          <li>Albert Heijn's own lines set the tier: "AH Basic" is value, "AH Bio" and "Excellent" are premium.</li>
+          <li>Stores: one per city (Amsterdam, Rotterdam, Utrecht, Eindhoven, Groningen), the one with the lowest official store number.</li>
+        </ol>
+        <p>Result: 53 products in 10 categories, 18 with a real price. Examples: "Halfvolle melk, Albert Heijn, 1 l, €1.75 (real)", "Scharreleieren, 10 x, €3.89 (real)", "Penne, 500 g, €0.99 (estimated)". Stores include "Albert Heijn Nieuwezijds Voorburgwal, Amsterdam".</p>
+        <div class="note fix"><b>What went wrong.</b> The first rules made silly picks: the word "ijs" (ice cream) matched "r<b>ijs</b>tdrink" (rice drink); "koffie" picked a coffee creamer; the winter soup slot picked gazpacho, a cold summer soup. Each was fixed by a more specific word or an exclusion. With volunteer data you always look at the output before trusting it.</div>
+        <div class="note open"><b>Still imperfect.</b> Some chosen products have odd sizes (a 125 g chicken product priced as a full pack, a bread with size "3535"). 35 prices are estimates. The app shows a badge "real shelf price" or "estimated price" next to each product so nobody is misled.</div>
+        <h3>How this maps to the layers</h3>
+        <ul>
+          <li><b>domain</b> <code>assortment.py</code>: the selection rules. Pure functions: give them lists, get the catalog. No files, no network.</li>
+          <li><b>application</b> <code>ports.py</code> defines <code>OpenDataSource</code>; <code>build_catalog.py</code> is the use case <code>BuildCatalog</code>.</li>
+          <li><b>infrastructure</b> <code>snapshot_source.py</code> reads the JSON files; <code>open_data_client.py</code> downloads them; <code>orm.py</code> and <code>repository.py</code> store the result.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c7">
+        <header><span class="num">Chapter 7</span><h2>The database</h2></header>
+        <p class="files">Files: <code>grocery/shared/database.py</code>, each feature's <code>infrastructure/orm.py</code> and <code>repository.py</code></p>
+        <h3>The idea</h3>
+        <p>A relational database stores data in <b>tables</b>, like spreadsheets with strict rules. Each row is one thing (one store, one receipt line). Each column has a type. A <b>primary key</b> identifies a row uniquely. A <b>foreign key</b> says "this value must exist in another table": a receipt's <code>store_id</code> must be a real store. You talk to it in <b>SQL</b>.</p>
+        <p><b>SQLite</b> keeps a whole database in one file (<code>backend/data/grocery.db</code>, 155 MB here). Nothing to install or start, ideal on a laptop. <b>PostgreSQL</b> is a database server used in production: many users at once, runs as its own program. The project supports both.</p>
+        <h3>The 16 tables</h3>
+        <div class="tw"><table>
+          <tr><th>Feature</th><th>Table</th><th class="r">Rows</th><th>One row is</th></tr>
+          <tr><td>catalog</td><td><code>stores</code></td><td class="r">12</td><td>a branch, with its city and catchment type</td></tr>
+          <tr><td>catalog</td><td><code>products</code></td><td class="r">53</td><td>a product</td></tr>
+          <tr><td>sales</td><td><code>customers</code></td><td class="r">3,600</td><td>a customer and their home store</td></tr>
+          <tr><td>sales</td><td><code>promo_calendar</code></td><td class="r">689</td><td>a product on promotion in a week</td></tr>
+          <tr><td>sales</td><td><code>transactions</code></td><td class="r">1,623,411</td><td>one line of a receipt</td></tr>
+          <tr><td>sales</td><td><code>weekly_sales</code></td><td class="r">66,144</td><td>units of a product in a store in a week</td></tr>
+          <tr><td>forecasting</td><td><code>forecasts</code></td><td class="r">2,544</td><td>a prediction for a store, product and future week</td></tr>
+          <tr><td>forecasting</td><td><code>forecast_metrics</code></td><td class="r">20</td><td>the error of one method at one horizon</td></tr>
+          <tr><td>forecasting</td><td><code>inventory_risks</code></td><td class="r">636</td><td>stock against forecast for a store and product</td></tr>
+          <tr><td>segmentation</td><td><code>segments</code></td><td class="r">6</td><td>a customer segment and its profile</td></tr>
+          <tr><td>segmentation</td><td><code>customer_features</code></td><td class="r">3,600</td><td>a customer's behaviour numbers and segment</td></tr>
+          <tr><td>offers</td><td><code>offers</code></td><td class="r">8,647</td><td>one offer for one customer</td></tr>
+          <tr><td>offers</td><td><code>customer_flyer</code></td><td class="r">21,600</td><td>a flyer product placed in one customer's personal order</td></tr>
+          <tr><td>flyer</td><td><code>flyer_items</code></td><td class="r">12</td><td>a product in this week's flyer, with its discount ladder</td></tr>
+          <tr><td>flyer</td><td><code>flyer_orders</code></td><td class="r">144</td><td>units a branch should add for one flyer product</td></tr>
+          <tr><td>shared</td><td><code>reports</code></td><td class="r">4</td><td>a JSON document with diagnostics</td></tr>
+        </table></div>
+        <h3>Tables are written as Python classes</h3>
+        <p>SQLAlchemy is an <b>ORM</b> (object-relational mapper): you describe a table as a class, it produces the SQL. This class in <code>catalog/infrastructure/orm.py</code>:</p>
+        <pre><code>class StoreRow(Base):
+    __tablename__ = "stores"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    city: Mapped[str]
+    lat: Mapped[float]
+    ...</code></pre>
+        <p>becomes this SQL when the pipeline calls <code>Base.metadata.create_all(engine)</code>:</p>
+        <pre><code>CREATE TABLE stores (
+    id INTEGER NOT NULL,
+    name VARCHAR NOT NULL,
+    city VARCHAR NOT NULL,
+    lat DOUBLE NOT NULL,
+    ...
+    PRIMARY KEY (id)
+);</code></pre>
+        <p>The same class works on SQLite and PostgreSQL. That is why one setting, <code>DATABASE_URL</code>, switches databases. The <b>engine</b> is the connection to the database; a <b>session</b> is one conversation with it; a <b>transaction</b> is a group of changes that either all happen or none do.</p>
+        <p><code>replace_rows()</code> in <code>shared/database.py</code> is what every repository uses to save: empty the table, insert the new rows in chunks of 20,000, all in one transaction. If something fails half-way, the old rows stay.</p>
+        <h3>Look inside the database yourself</h3>
+        <p>Run the pipeline once first (chapter 12). Then, in <code>backend/</code>:</p>
+        <pre><code>sqlite3 data/grocery.db</code></pre>
+        <p>You are now inside the SQLite shell (the prompt changes to <code>sqlite&gt;</code>). Commands that start with a dot are shell commands; everything else is SQL and ends with a semicolon.</p>
+        <pre><code>.tables                      -- list all tables
+.schema stores               -- show how a table was created
+.headers on                  -- show column names in results
+.mode column                 -- align results in columns
+.quit                        -- leave</code></pre>
+        <h3>SQL in six steps</h3>
+        <pre><code>-- 1. All rows and columns of a small table
+SELECT * FROM stores;
+
+-- 2. Some columns, filtered
+SELECT name, brand, base_price, price_source
+FROM products
+WHERE category = 'Dairy &amp; eggs';
+
+-- 3. Count rows
+SELECT COUNT(*) FROM transactions;                 -- 996039
+
+-- 4. Sort and limit: the five most expensive products
+SELECT name, base_price FROM products ORDER BY base_price DESC LIMIT 5;
+
+-- 5. Group: how many offers of each type?
+SELECT offer_type, COUNT(*) AS offers, ROUND(AVG(discount), 3) AS avg_discount
+FROM offers
+GROUP BY offer_type;
+
+-- 6. Join two tables: revenue per category in the latest week
+SELECT p.category, SUM(w.units) AS units, ROUND(SUM(w.revenue)) AS revenue
+FROM weekly_sales w
+JOIN products p ON p.id = w.product_id
+WHERE w.week_start = '2026-11-02'
+GROUP BY p.category
+ORDER BY revenue DESC
+LIMIT 4;</code></pre>
+        <p class="lbl">The last query prints</p>
+        <pre><code>category      units  revenue
+------------  -----  -------
+Produce       2332   4829.0
+Dairy &amp; eggs  1762   4680.0
+Meat &amp; fish   918    4249.0
+Plant-based   1629   3453.0</code></pre>
+        <div class="tw"><table>
+          <tr><th>Word</th><th>Meaning</th></tr>
+          <tr><td><code>SELECT … FROM</code></td><td>Which columns, from which table</td></tr>
+          <tr><td><code>WHERE</code></td><td>Keep only rows that match</td></tr>
+          <tr><td><code>JOIN … ON</code></td><td>Glue two tables together where the keys are equal</td></tr>
+          <tr><td><code>GROUP BY</code></td><td>One result row per group, with <code>SUM</code>, <code>COUNT</code>, <code>AVG</code> computed inside each group</td></tr>
+          <tr><td><code>ORDER BY … DESC</code>, <code>LIMIT</code></td><td>Sort, then keep the first N</td></tr>
+          <tr><td><code>AS</code></td><td>Give a column or table a short name</td></tr>
+        </table></div>
+        <p>You can also run one query without entering the shell:</p>
+        <pre><code>sqlite3 -header -column data/grocery.db "SELECT id, name, size FROM segments;"</code></pre>
+        <p>The same query written with SQLAlchemy in Python is in <code>overview/infrastructure/sql_queries.py</code>. Reading the SQL first makes the Python version easy to follow.</p>
+        <div class="note why"><b>Indexes.</b> <code>transactions</code> has nearly a million rows. The customer page asks "all receipts of customer 17 in the last 26 weeks". Without help the database reads every row. An index on (customer, week), declared in <code>sales/infrastructure/orm.py</code>, lets it jump straight to the right rows, like the index of a book.</div>
+      </section>
+
+      <section class="step" id="c8">
+        <header><span class="num">Chapter 8</span><h2>Simulated shoppers</h2></header>
+        <p class="files">Files: <code>features/sales/</code>: <code>infrastructure/simulated_shoppers.py</code>, <code>domain/weekly.py</code>, <code>application/ports.py</code>, <code>load_sales.py</code></p>
+        <p>The simulation is a small model of shopping behaviour. The forecasting and segmentation models later have to rediscover what is written here, which is what makes them testable.</p>
+        <ul>
+          <li><b>Six customer types</b>: young family, deal hunter, health conscious, plant based, premium foodie, convenience single. Each sets visits per week, basket size, price sensitivity, weekend preference and taste per category and price tier.</li>
+          <li><b>Branch character</b>: every customer has a home branch, and the branch's catchment type (metropolitan, student, family, regional) tilts which customer types live around it (chapter 24).</li>
+          <li><b>Personal taste</b> on top: five hidden "taste dimensions" shared by all customers, plus a little randomness. Shared structure is what lets a recommender learn "buyers of X also buy Y".</li>
+          <li><b>Seasons and trend</b>: strawberries and ice cream peak in summer, kale and soup in winter, smoked salmon and beer in December; plant-based products grow 25% per year.</li>
+          <li><b>Promotions</b>: each product is discounted 15 to 25% in about 12% of weeks, and price-sensitive customers react more. The calendar runs 4 weeks into the future, because promotions are planned ahead.</li>
+          <li><b>One visit</b>: decide whether the customer comes this week; compute how attractive each product is for them now (taste × season × trend × promotion); draw the basket size; split the basket over products.</li>
+          <li><b>Change over time</b>: 20% of customers join late, 10% stop coming near the end, half drop a favourite product, most discover new ones.</li>
+          <li><b>One seed</b> drives all randomness: the same settings always give the same 1,623,411 receipt lines.</li>
+        </ul>
+        <p><code>weekly_sales()</code> in the domain layer then adds receipts up to units per store, product and week as a <b>complete grid</b>: a week with no sale is stored as 0. Without the zeros a model learns only from good weeks.</p>
+        <div class="note why"><b>Where does a simulation belong in clean architecture?</b> In infrastructure. From the application's point of view it is just one source of receipts, next to "a CSV file" or "the retailer's data warehouse". That is why it sits behind the <code>ShopperSource</code> port.</div>
+      </section>
+
+      <section class="step" id="c9">
+        <header><span class="num">Chapter 9</span><h2>Forecasting</h2></header>
+        <p>This chapter also shows how one feature is spread over the four layers. The other features follow the same pattern.</p>
+        <div class="tw"><table>
+          <tr><th>Layer</th><th>File</th><th>Content</th></tr>
+          <tr><td>domain</td><td><code>features.py</code></td><td>Turns weekly sales into model inputs</td></tr>
+          <tr><td>domain</td><td><code>metrics.py</code></td><td>The time split, the error formula, the simple baselines</td></tr>
+          <tr><td>domain</td><td><code>stock.py</code></td><td>The stock rule: weeks of cover and the status</td></tr>
+          <tr><td>application</td><td><code>ports.py</code></td><td><code>DemandModel</code>, <code>ModelStore</code>, <code>StockSource</code>, <code>ForecastRepository</code>, <code>ForecastQueries</code></td></tr>
+          <tr><td>application</td><td><code>use_cases.py</code></td><td><code>BacktestForecast</code>, <code>TrainAndForecast</code>, <code>AssessStockRisk</code>, <code>SimulatePromotion</code></td></tr>
+          <tr><td>infrastructure</td><td><code>sklearn_model.py</code></td><td>The model, built with scikit-learn</td></tr>
+          <tr><td>infrastructure</td><td><code>model_store.py</code>, <code>simulated_stock.py</code></td><td>Saves the model to a file; provides stock levels</td></tr>
+          <tr><td>infrastructure</td><td><code>orm.py</code>, <code>repository.py</code>, <code>sql_queries.py</code></td><td>Tables, saving, and reading for the API</td></tr>
+          <tr><td>api</td><td><code>router.py</code>, <code>schemas.py</code></td><td>Four endpoints and their request and response shapes</td></tr>
+        </table></div>
+        <h3>The question the model answers</h3>
+        <p><i>Standing at the end of week t (the origin), how many units will this store sell of this product in week t+h (the target)?</i> One training row per store, product, origin week and horizon h = 1, 2, 3, 4.</p>
+        <div class="tw"><table>
+          <tr><th>Kind</th><th>Inputs</th><th>Rule</th></tr>
+          <tr><td>History</td><td>sales in the origin week and the 3 weeks before; averages of the last 4, 8 and 13 weeks; variability of the last 8</td><td>May use only weeks up to t</td></tr>
+          <tr><td>Calendar</td><td>planned promotion in the target week; time of year; holiday flag; sales in the same week last year</td><td>Known in advance</td></tr>
+          <tr><td>Identity</td><td>store, product, category, shelf price, horizon</td><td>Let one model treat series differently</td></tr>
+        </table></div>
+        <div class="note why"><b>Leakage.</b> The classic forecasting mistake is an input that secretly contains the answer, usually an off-by-one in a lag. A test (chapter 14) uses a series that counts 0, 1, 2, 3… so every input has an obvious correct value.</div>
+        <h3>The model</h3>
+        <ul>
+          <li>Gradient boosting: many small decision trees, each correcting the mistakes of the ones before. scikit-learn's <code>HistGradientBoostingRegressor</code> is the same algorithm family as LightGBM and installs without extra system libraries.</li>
+          <li>One <b>global</b> model for all 636 store-product series. A small store with noisy sales learns from the others.</li>
+          <li>Three boosters: Poisson loss for the point forecast (suited to counts), quantile loss for the 10% and 90% values that form the 80% range.</li>
+        </ul>
+        <h3>Measuring it honestly: the backtest</h3>
+        <ul>
+          <li>Split <b>by time</b>: the last 12 weeks are the test period and nothing from them is used in training. A random split would let the model see the future.</li>
+          <li>Compare with three <b>baselines</b> a planner could do in a spreadsheet. Beating them is the only result that means something.</li>
+          <li><b>WAPE</b> = total absolute error ÷ total sales: the share of volume forecast wrongly.</li>
+        </ul>
+        <div class="tw"><table>
+          <tr><th>Method</th><th class="r">WAPE</th><th class="r">Mean error (units)</th><th class="r">Bias</th></tr>
+          <tr class="hi"><td>Gradient boosting model</td><td class="r">16.6%</td><td class="r">5.2</td><td class="r">+4.3%</td></tr>
+          <tr><td>4-week moving average</td><td class="r">25.6%</td><td class="r">8.0</td><td class="r">+2.8%</td></tr>
+          <tr><td>Naive: same as last week</td><td class="r">30.9%</td><td class="r">9.6</td><td class="r">+1.5%</td></tr>
+          <tr><td>Same week last year</td><td class="r">31.8%</td><td class="r">9.9</td><td class="r">+0.2%</td></tr>
+        </table></div>
+        <p>Trained on 197,160 rows, tested on 30,528 (the last 12 weeks, 636 store-product series). Error by horizon: 16.3% one week ahead, 16.9% four weeks ahead. The model removes 35% of the error of the best simple baseline. Most important input: the planned promotion, then the 8-week average.</p>
+        <div class="note open"><b>Known weakness.</b> The 80% range contains the true value 74.5% of the time, so it is too narrow. The app and the README say so. The usual fix is conformal calibration.</div>
+        <h3>Stock risk and what-if</h3>
+        <ul>
+          <li>Weeks of cover = stock on hand ÷ forecast weekly demand. Under 2 is a stock-out risk, over 6 is overstock. Result: 142 stock-out risks and 73 overstocks out of 636. Stock levels are simulated (<code>SimulatedStock</code> behind the <code>StockSource</code> port).</li>
+          <li>What-if: the use case <code>SimulatePromotion</code> loads the saved model, takes the four future rows of one store and product, sets the planned discount, and predicts again. For semi-skimmed milk in Amsterdam at 20% off: 362 → 639 units over four weeks.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c10">
+        <header><span class="num">Chapter 10</span><h2>Customer segmentation</h2></header>
+        <p class="files">Files: <code>features/segmentation/</code>: <code>domain/behaviour.py</code>, <code>naming.py</code>, <code>profiles.py</code>; <code>application/use_cases.py</code>; <code>infrastructure/kmeans_engine.py</code></p>
+        <ol>
+          <li><b>Describe each customer with 16 numbers</b> from their weekly groceries: visits per week, basket value, items per visit, share bought on promotion, share of premium products, share of weekend visits, and the spend share of each of the 10 categories. (<code>behaviour.py</code>, pure pandas)</li>
+          <li><b>Standardise.</b> Euros and percentages are on different scales, and the algorithm measures distance, so every number is rescaled to mean 0 and standard deviation 1.</li>
+          <li><b>Cluster with k-means</b> for k = 3 to 8 groups and keep the k with the best silhouette score (how well separated the groups are). k = 6 won.</li>
+          <li><b>Name the clusters automatically</b> (<code>naming.py</code>). A cluster's centre says how far the group is from the average customer on each measure. The cluster takes the name linked to the measure where it stands out most, and no name is used twice.</li>
+          <li><b>Project to 2 dimensions with PCA</b> for the segment map.</li>
+        </ol>
+        <p>Steps 2, 3 and 5 use scikit-learn, so they live in the adapter <code>KMeansEngine</code> behind the <code>ClusteringEngine</code> port. Steps 1 and 4 are business logic and live in the domain.</p>
+        <div class="tw"><table>
+          <tr><th>Segment</th><th class="r">Customers</th><th>Stands out on</th></tr>
+          <tr><td>Deal hunters</td><td class="r">387</td><td>Promotion share, pantry, value products</td></tr>
+          <tr><td>Family stock-up shoppers</td><td class="r">377</td><td>Breakfast ×2.4, big baskets (€35), weekend</td></tr>
+          <tr><td>Convenience shoppers</td><td class="r">374</td><td>Ready meals, snacks, small baskets</td></tr>
+          <tr><td>Fresh &amp; healthy</td><td class="r">364</td><td>Produce and dairy</td></tr>
+          <tr><td>Premium foodies</td><td class="r">269</td><td>Premium products, meat and fish</td></tr>
+          <tr><td>Plant-based shoppers</td><td class="r">229</td><td>Plant-based products, almost no meat</td></tr>
+        </table></div>
+        <p><b>Validation.</b> The simulation knows each customer's true type. Agreement between segments and true types (adjusted Rand index) is 0.92, where 0 is random and 1 is identical. With real data this check does not exist; you would judge segments by whether they are stable and useful to marketing.</p>
+      </section>
+
+      <section class="step" id="c11">
+        <header><span class="num">Chapter 11</span><h2>Personal offers</h2></header>
+        <p class="files">Files: <code>features/offers/domain/</code>: <code>history.py</code>, <code>affinity.py</code>, <code>policy.py</code>, <code>evaluation.py</code>; <code>application/use_cases.py</code>. Output: 8,647 offers for 3,600 customers. In Version 1 the ranking was a hand-weighted blend; it is now a learned model (chapter 25). The three signals below are still there, as inputs to it.</p>
+        <div class="tw"><table>
+          <tr><th>Offer type</th><th>Goal</th><th>Rule</th><th class="r">Offers</th></tr>
+          <tr><td>Cross-sell</td><td>Grow the basket</td><td>Product not bought in the last 26 weeks, ranked by affinity</td><td class="r">6,439</td></tr>
+          <tr><td>Lapsed favourite</td><td>Win a product back</td><td>Bought in 5+ weeks, then stopped for 3× the usual gap</td><td class="r">1,997</td></tr>
+          <tr><td>Win-back</td><td>Win the customer back</td><td>No visit for 3+ weeks: most-bought product, 5% extra</td><td class="r">211</td></tr>
+        </table></div>
+        <h3>Affinity: how much would this customer like this product?</h3>
+        <p>Three signals, described here as separate scores. Version 1 mixed them with weights 0.7 / 0.2 / 0.1; Version 2 hands them, plus 12 more features, to a model that learns how to combine them (chapter 25).</p>
+        <ul>
+          <li><b>Own history</b>: how often they bought it before.</li>
+          <li><b>Similar products</b>: item-to-item collaborative filtering. Two products are correlated when the same customers over-buy both. A customer scores high on products correlated with what they over-buy. The only signal for a product they never bought.</li>
+          <li><b>Segment popularity</b>: the share of their segment that buys it.</li>
+        </ul>
+        <h3>Guard rails (<code>policy.py</code>)</h3>
+        <ul>
+          <li>Skip a product at stock-out risk in the customer's home store. This uses the forecasting feature's output.</li>
+          <li>Boost a product the store has too much of.</li>
+          <li>Skip a product already on promotion for everyone next week, and any product in this week's flyer.</li>
+          <li>Lower the discount until the price covers cost + 5%.</li>
+          <li>Discount depth is 10, 15 or 20% depending on how much the customer buys on promotion.</li>
+          <li>At most 3 offers per customer, at most 2 of one type, each with a written reason.</li>
+        </ul>
+        <p>A real example, customer 17: "Paprika chips, 20% off, €1.27. Bought in 26 different weeks, but not in the last 21 weeks. The store has surplus stock."</p>
+        <h3>Offline test</h3>
+        <p>Hide the last 4 weeks. Recommend 3 products outside each customer's current basket using only earlier data. A hit = the customer bought at least one of them in the hidden weeks.</p>
+        <div class="tw"><table>
+          <tr><th>Ranking</th><th class="r">Hit rate</th></tr>
+          <tr class="hi"><td>Learned propensity model (used in the app)</td><td class="r">42.2%</td></tr>
+          <tr><td>Own history only</td><td class="r">41.0%</td></tr>
+          <tr><td>Hand-weighted blend (Version 1)</td><td class="r">39.7%</td></tr>
+          <tr><td>Similar products only</td><td class="r">18.0%</td></tr>
+          <tr><td>Segment popularity only</td><td class="r">17.1%</td></tr>
+          <tr><td>Random products</td><td class="r">17.0%</td></tr>
+          <tr><td>Most popular products</td><td class="r">16.2%</td></tr>
+        </table></div>
+        <div class="note fix"><b>What went wrong in the first version.</b> The ranking scored 14.7% against 14.5% for bestsellers: a guess. Two causes. The similarity used raw purchase counts, so it mostly measured how active a customer is; using each customer's share of purchases fixed that. And the simulation had no way for a customer to start buying something new, so there was nothing to predict; product discovery and shared taste dimensions were added to the simulation.</div>
+        <div class="note open"><b>Say this plainly in an interview.</b> 3,198 customers are judged, so differences of about 1 point are noise: the model is not proven better than own history alone. Version 1's hand-picked weights were tuned while looking at this same test, which is why Version 2 learns them from earlier windows instead. And the test shows the ranking finds real interest; it does not show that a discount causes extra sales. Only an A/B test with a hold-out group can.</div>
+      </section>
+
+      <section class="step" id="c12">
+        <header><span class="num">Chapter 12</span><h2>Run the pipeline</h2></header>
+        <p class="files">File: <code>grocery/pipeline/run.py</code> (the composition root of the batch side)</p>
+        <pre><code>cd backend
+uv run python -m grocery.pipeline.run</code></pre>
+        <p class="lbl">You see (about 40 seconds)</p>
+        <pre><code>Running pipeline...
+  done: build catalog (0.1s)
+  done: load sales (6.5s)
+  done: backtest forecast (12.7s)
+  done: train and forecast (12.7s)
+  done: build flyer (0.2s)
+  done: segment customers (0.9s)
+  done: build offers (4.5s)
+Products: 53 (18 with a real shelf price)
+Receipt lines: 1,623,411
+Range coverage: 74.5% (target 80%)
+Segments: 6
+Offer hit rate: 42.2% (most popular products: 16.2%)
+Flyer: 12 items (8 margin drivers, 4 traffic builders)</code></pre>
+        <p>After it finishes there are two new things: <code>backend/data/grocery.db</code> (the database) and <code>backend/artifacts/forecast_model.joblib</code> (the trained model). Both are in <code>.gitignore</code> because anyone can recreate them with this command.</p>
+        <div class="tw"><table>
+          <tr><th>Option</th><th>Effect</th></tr>
+          <tr><td><code>--customers 300</code></td><td>Fewer shoppers: faster</td></tr>
+          <tr><td><code>--weeks 80</code></td><td>Shorter history</td></tr>
+          <tr><td><code>--seed 7</code></td><td>A different random world</td></tr>
+          <tr><td><code>--if-empty</code></td><td>Do nothing if the database is already filled (used by Docker)</td></tr>
+        </table></div>
+        <p>Every run drops and recreates all tables, so running twice gives the same result and never leaves half-updated data.</p>
+        <p>Open <code>run.py</code> and read it top to bottom. It is the best single file to understand the system: build catalog → load sales → features → backtest → train → stock risk → segments → offers → save reports. Each step creates a use case, hands it its adapters, and calls <code>execute</code>.</p>
+      </section>
+
+      <section class="step" id="c13">
+        <header><span class="num">Chapter 13</span><h2>The web API</h2></header>
+        <p class="files">Files: <code>grocery/api/app.py</code>, each feature's <code>api/router.py</code> and <code>api/schemas.py</code>, <code>grocery/shared/errors.py</code></p>
+        <h3>HTTP in two minutes</h3>
+        <p>The frontend and backend talk over HTTP, the protocol of the web. A request has a <b>method</b> and a <b>path</b>; the answer has a <b>status code</b> and usually a JSON body.</p>
+        <div class="tw"><table>
+          <tr><th>Piece</th><th>Meaning</th></tr>
+          <tr><td><code>GET</code></td><td>"Give me data." Changes nothing.</td></tr>
+          <tr><td><code>POST</code></td><td>"Here is data, do something with it." Carries a JSON body.</td></tr>
+          <tr><td><code>/api/customers/17</code></td><td>The path. <code>17</code> is a path parameter.</td></tr>
+          <tr><td><code>?store_id=1&amp;weeks=8</code></td><td>Query parameters: filters and options.</td></tr>
+          <tr><td>200</td><td>OK</td></tr>
+          <tr><td>404</td><td>Not found (unknown customer)</td></tr>
+          <tr><td>422</td><td>The request is invalid (discount of 90%)</td></tr>
+          <tr><td>503</td><td>Not ready (model not trained yet)</td></tr>
+        </table></div>
+        <h3>Start the server</h3>
+        <pre><code>cd backend
+uv run uvicorn grocery.api.app:app --reload</code></pre>
+        <p><code>grocery.api.app:app</code> means "in the module <code>grocery/api/app.py</code>, the variable called <code>app</code>". <code>--reload</code> restarts the server whenever you save a file. The terminal shows <code>Uvicorn running on http://127.0.0.1:8000</code> and stays busy. <code>localhost</code> and <code>127.0.0.1</code> both mean "this computer"; <code>8000</code> is the port, like a door number.</p>
+        <h3>Talk to it from a second terminal</h3>
+        <pre><code>curl http://localhost:8000/api/health</code></pre>
+        <pre><code>{"status":"ok"}</code></pre>
+        <pre><code>curl -s "http://localhost:8000/api/forecast/series?store_id=1&amp;product_id=8&amp;weeks=8"</code></pre>
+        <p>The answer (shortened) holds 8 weeks of history and 4 weeks of forecast for semi-skimmed milk in the Amsterdam store:</p>
+        <pre><code>{"history":[... {"week_start":"2026-11-02","units":103,"revenue":180.25,"promo":false}],
+ "forecast":[{"week_start":"2026-11-09","p10":88.8,"p50":105.9,"p90":117.6}, ...],
+ "series_count":1}</code></pre>
+        <p>A POST request with a JSON body:</p>
+        <pre><code>curl -s -X POST http://localhost:8000/api/forecast/what-if \
+  -H "Content-Type: application/json" \
+  -d '{"store_id": 1, "product_id": 8, "discount": 0.2}'</code></pre>
+        <p><code>-X POST</code> sets the method, <code>-H</code> adds a header saying the body is JSON, <code>-d</code> is the body. The answer contains <code>"baseline_units":417.7,"scenario_units":773.3</code>.</p>
+        <p>Easier than curl: open <b>http://localhost:8000/docs</b> in a browser. FastAPI generates an interactive page listing every endpoint, where you can fill in values and press "Execute".</p>
+        <h3>All endpoints</h3>
+        <div class="tw"><table>
+          <tr><th>Feature</th><th>Endpoint</th><th>Returns</th></tr>
+          <tr><td>overview</td><td><code>GET /api/health</code>, <code>GET /api/overview</code></td><td>Alive check; headline numbers</td></tr>
+          <tr><td>catalog</td><td><code>GET /api/meta</code></td><td>Stores, products, categories, date range</td></tr>
+          <tr><td>forecasting</td><td><code>GET /api/forecast/series</code></td><td>History + forecast for a filter</td></tr>
+          <tr><td>forecasting</td><td><code>GET /api/forecast/risks</code></td><td>Stock against forecast</td></tr>
+          <tr><td>forecasting</td><td><code>GET /api/forecast/metrics</code></td><td>Backtest results</td></tr>
+          <tr><td>forecasting</td><td><code>POST /api/forecast/what-if</code></td><td>Forecast with a promotion</td></tr>
+          <tr><td>segmentation</td><td><code>GET /api/segments</code>, <code>/scatter</code>, <code>/report</code></td><td>Profiles, map points, diagnostics</td></tr>
+          <tr><td>customers</td><td><code>GET /api/customers</code>, <code>/api/customers/{id}</code></td><td>Paged list; one customer with offers</td></tr>
+          <tr><td>offers</td><td><code>GET /api/offers/summary</code></td><td>Offer counts and the offline test</td></tr>
+          <tr><td>branches</td><td><code>GET /api/branches</code>, <code>/api/branches/{id}</code></td><td>Comparison of all branches; one branch with findings</td></tr>
+          <tr><td>flyer</td><td><code>GET /api/flyer</code>, <code>/api/flyer/orders</code></td><td>This week's flyer; branch order quantities</td></tr>
+        </table></div>
+        <h3>How one endpoint is built</h3>
+        <pre><code># features/forecasting/api/router.py
+router = APIRouter(prefix="/api/forecast", tags=["forecast"])
+
+def queries() -&gt; ForecastQueries:          # a placeholder, replaced in app.py
+    raise NotImplementedError
+
+@router.get("/series", response_model=s.SeriesOut)
+def series(
+    store_id: int | None = None,           # optional query parameter
+    weeks: int = Query(52, ge=8, le=156),  # must be between 8 and 156, default 52
+    q: ForecastQueries = Depends(queries), # "give me something that answers forecast questions"
+):
+    return q.series(store_id, product_id, category, weeks)</code></pre>
+        <ul>
+          <li><code>@router.get("/series")</code> registers the function for <code>GET /api/forecast/series</code>.</li>
+          <li>The function's parameters <b>are</b> the query parameters. FastAPI reads the type hints, converts <code>"1"</code> to the number 1, and answers 422 by itself if a value is invalid.</li>
+          <li><code>response_model=s.SeriesOut</code> is a <b>Pydantic</b> class in <code>schemas.py</code> describing the exact shape of the answer. FastAPI checks the answer against it and uses it for the <code>/docs</code> page.</li>
+          <li><code>Depends(queries)</code> is dependency injection. The router asks for "something that implements <code>ForecastQueries</code>" and does not know SQL exists.</li>
+        </ul>
+        <h3>The composition root: <code>api/app.py</code></h3>
+        <pre><code>app.dependency_overrides.update({
+    forecasting.queries: _sql(SqlForecastQueries),   # interface -&gt; SQL implementation
+    customers.queries:   _sql(SqlCustomerQueries),
+    ...
+})
+
+@app.exception_handler(NotFoundError)
+def not_found(_, error):                              # plain Python error -&gt; HTTP 404
+    return JSONResponse(status_code=404, content={"detail": str(error)})</code></pre>
+        <ul>
+          <li>Each placeholder is replaced by a function that creates the SQL class with this request's database session. This file is the only one on the web side that imports infrastructure.</li>
+          <li>Inner layers raise <code>NotFoundError</code> or <code>NotReadyError</code>. Only here do they become status codes. The business code does not know it is served over HTTP.</li>
+          <li><b>CORS</b>: a browser blocks a page from calling a server on another address unless that server allows it. The React dev server runs on port 5173 and the API on 8000, so the API lists 5173 as an allowed origin.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c14">
+        <header><span class="num">Chapter 14</span><h2>Tests and linting</h2></header>
+        <p class="files">Files: <code>backend/tests/</code>: <code>conftest.py</code>, <code>test_architecture.py</code>, <code>test_catalog.py</code>, <code>test_sales.py</code>, <code>test_forecasting.py</code>, <code>test_segments_offers.py</code>, <code>test_api.py</code></p>
+        <pre><code>cd backend
+uv run pytest                                  # everything
+uv run pytest tests/test_catalog.py            # one file
+uv run pytest -k "what_if"                     # tests whose name contains "what_if"
+uv run pytest -x -q                            # stop at the first failure, short output</code></pre>
+        <p class="lbl">You see</p>
+        <pre><code>171 passed, 1 warning in 44.05s</code></pre>
+        <p>A test is a function whose name starts with <code>test_</code> and that uses <code>assert</code> to state what must be true:</p>
+        <pre><code>def test_stock_status_rule():
+    forecast = ...  # 20 units over 4 weeks = 5 per week
+    stock = pd.DataFrame({"store_id": 1, "product_id": [1, 2, 3], "stock_on_hand": [5, 20, 60]})
+    result = assess_stock(forecast, stock).set_index("product_id")
+    assert result["weeks_of_cover"].tolist() == [1.0, 4.0, 12.0]
+    assert result["status"].tolist() == ["stockout_risk", "ok", "overstock"]</code></pre>
+        <p>Because <code>assess_stock</code> is a pure domain function, the test needs no database and no model. That is the pay-off of the layering.</p>
+        <div class="tw"><table>
+          <tr><th>File</th><th>What it checks</th></tr>
+          <tr><td><code>test_architecture.py</code></td><td>Every file's imports obey the layer rules (one check per file, 76 in all) and the shared code does not depend on features.</td></tr>
+          <tr><td><code>test_catalog.py</code></td><td>Real prices use the median and ignore discounted observations; a product with a real price wins its slot; estimated prices are flagged; excluded words work; AH Basic and AH Bio set the tier; one store per city.</td></tr>
+          <tr><td><code>test_sales.py</code></td><td>Same seed gives identical data; quantities and prices are valid; weeks start on Monday; the weekly grid is complete and loses no units.</td></tr>
+          <tr><td><code>test_forecasting.py</code></td><td>On a counting series every lag, average and target has the exact expected value (the leakage test); the time split keeps the test period out of training; the error formula; the stock rule; the model beats every baseline.</td></tr>
+          <tr><td><code>test_segments_offers.py</code></td><td>Naming picks the strongest trait and never repeats; discount tiers; each customer in one segment; at most 3 offers; margin guard; no offer for a product at stock-out risk; win-back only for absent customers.</td></tr>
+          <tr><td><code>test_offer_model.py</code></td><td>A window sees only the past and labels come from the next 4 weeks (the leakage test); products bought in the same visit get a positive signal; the model never trains on the weeks it is judged on.</td></tr>
+          <tr><td><code>test_flyer.py</code></td><td>No category exceeds its share of the flyer; blocked and recently promoted products stay out; the best-margin discount wins and respects the cost floor; money-losing promotions are labelled traffic builders; products about to run out are left out with a reason; branch orders never go negative; a personal offer never repeats a flyer product.</td></tr>
+          <tr><td><code>test_branches.py</code></td><td>Index is 100 when equal; neutral message for a typical branch; standout categories and growth and stock findings are named; every branch is listed; mixes add up; an unknown branch is a 404.</td></tr>
+          <tr><td><code>test_dataset.py</code></td><td>Every database table has an origin label; page requests are clamped; tables list with counts and columns; rows come in pages; an unknown table or an injection attempt returns 404.</td></tr>
+          <tr><td><code>test_api.py</code></td><td>Every endpoint, filters, paging, the 404 and 422 cases, and that a promotion raises the what-if forecast.</td></tr>
+        </table></div>
+        <p><code>conftest.py</code> holds a <b>fixture</b>: setup code shared by tests. It runs the whole pipeline once on a small dataset (250 customers, 70 weeks) into a temporary database, and gives tests a <code>client</code> that calls the API without starting a server.</p>
+        <h3>Linting and formatting</h3>
+        <pre><code>uv run ruff check .          # find problems (unused imports, likely bugs, style)
+uv run ruff check . --fix    # fix the ones that can be fixed automatically
+uv run ruff format .         # reformat all files consistently</code></pre>
+        <pre><code>All checks passed!</code></pre>
+        <div class="note fix"><b>What the tests caught on the way.</b> A SQL query joined two tables without saying which comes first (one line fixed it). The architecture test crashed on its first run because of a file one level too high; the test itself was fixed. In the first version of this project the linter also flagged FastAPI's <code>Depends</code> pattern; the linter was told that pattern is intentional (see <code>pyproject.toml</code>).</div>
+      </section>
+
+      <p class="part-title">Part 3 · Frontend</p>
+
+      <section class="step" id="c15">
+        <header><span class="num">Chapter 15</span><h2>Create the frontend project</h2></header>
+        <p class="files">Files: <code>frontend/package.json</code>, <code>package-lock.json</code>, <code>vite.config.ts</code>, <code>tsconfig.json</code>, <code>index.html</code></p>
+        <p>To start a React project from nothing you would type:</p>
+        <pre><code>npm create vite@latest frontend -- --template react-ts
+cd frontend
+npm install
+npm install @tanstack/react-query react-router-dom recharts</code></pre>
+        <p>Here the files exist already, so only:</p>
+        <pre><code>cd frontend
+npm install        # downloads packages into node_modules/ (once)
+npm run dev        # starts the development server</code></pre>
+        <pre><code>  VITE v5  ready in 300 ms
+  ➜  Local:   http://localhost:5173/</code></pre>
+        <p>Open that address. The API must be running in another terminal (chapter 13), otherwise pages show "Could not load data".</p>
+        <div class="tw"><table>
+          <tr><th>Thing</th><th>What it is</th><th>Flutter equivalent</th></tr>
+          <tr><td><code>package.json</code></td><td>Project description: dependencies and scripts</td><td><code>pubspec.yaml</code></td></tr>
+          <tr><td><code>package-lock.json</code></td><td>Exact versions</td><td><code>pubspec.lock</code></td></tr>
+          <tr><td><code>node_modules/</code></td><td>Downloaded packages (never committed)</td><td>the pub cache</td></tr>
+          <tr><td>Vite</td><td>Dev server with instant reload, and the tool that builds the final files</td><td><code>flutter run</code> with hot reload, <code>flutter build web</code></td></tr>
+          <tr><td>TypeScript</td><td>JavaScript with types, checked before running</td><td>Dart's type system</td></tr>
+          <tr><td><code>.tsx</code> files</td><td>TypeScript files that contain HTML-like tags (JSX)</td><td>widget trees</td></tr>
+        </table></div>
+        <div class="tw"><table>
+          <tr><th>Script</th><th>Does</th></tr>
+          <tr><td><code>npm run dev</code></td><td>Development server on port 5173. Save a file and the browser updates.</td></tr>
+          <tr><td><code>npm run build</code></td><td>Type-checks, then produces small static files in <code>dist/</code> for production.</td></tr>
+          <tr><td><code>npm run typecheck</code></td><td>Only checks types.</td></tr>
+        </table></div>
+        <h3>How the browser reaches the API</h3>
+        <pre><code>// vite.config.ts
+server: { port: 5173, proxy: { "/api": "http://localhost:8000" } }</code></pre>
+        <p>The frontend code calls <code>/api/overview</code> with no host. In development, Vite forwards anything starting with <code>/api</code> to FastAPI. In Docker, nginx does the same. So the frontend never contains a backend address.</p>
+        <p>The libraries: <b>react-router-dom</b> maps URLs to pages; <b>@tanstack/react-query</b> fetches and caches server data; <b>recharts</b> draws charts.</p>
+      </section>
+
+      <section class="step" id="c16">
+        <header><span class="num">Chapter 16</span><h2>React for Flutter people</h2></header>
+        <div class="tw"><table>
+          <tr><th>Flutter</th><th>React</th></tr>
+          <tr><td>Widget</td><td>Component: a function that returns JSX</td></tr>
+          <tr><td>Constructor parameters</td><td>Props: the function's argument</td></tr>
+          <tr><td><code>StatefulWidget</code> + <code>setState</code></td><td><code>useState</code></td></tr>
+          <tr><td><code>initState</code> / <code>didUpdateWidget</code></td><td><code>useEffect</code></td></tr>
+          <tr><td><code>FutureBuilder</code> + a cache</td><td><code>useQuery</code> (TanStack Query)</td></tr>
+          <tr><td>Provider / Riverpod</td><td>Context, or the query cache for server data</td></tr>
+          <tr><td><code>go_router</code></td><td>React Router</td></tr>
+          <tr><td><code>Column</code>, <code>Row</code>, <code>Padding</code></td><td>HTML elements styled with CSS (flexbox, grid)</td></tr>
+          <tr><td><code>ThemeData</code></td><td>CSS variables at the top of <code>styles.css</code></td></tr>
+        </table></div>
+        <p>A complete component from the project:</p>
+        <pre><code>export function OfferCard({ offer }: { offer: Offer }) {      // props, typed
+  return (
+    &lt;article className="offer"&gt;                               {/* JSX: HTML inside TypeScript */}
+      &lt;h3&gt;{offer.product}&lt;/h3&gt;                                {/* {} inserts a value */}
+      &lt;p className="price"&gt;
+        &lt;strong&gt;{eurCents(offer.offer_price)}&lt;/strong&gt;
+        &lt;s&gt;{eurCents(offer.base_price)}&lt;/s&gt;
+      &lt;/p&gt;
+      &lt;p className="reason"&gt;{offer.reason}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+        <p>State and server data:</p>
+        <pre><code>const [storeId, setStoreId] = useState(0);        // local state; calling setStoreId re-renders
+
+const series = useSeries({ store_id: storeId });  // a hook built on useQuery
+// series.isPending -&gt; show "Loading…"
+// series.isError   -&gt; show the error
+// series.data      -&gt; the typed JSON from the API</code></pre>
+        <ul>
+          <li>A <b>hook</b> is a function whose name starts with <code>use</code>. It gives a component memory or a connection to something outside.</li>
+          <li>When state or query data changes, React runs the component function again and updates only what changed on screen. You describe the screen for the current state; you do not edit the screen by hand. Same idea as Flutter.</li>
+          <li><code>useQuery</code> identifies a request by its <b>query key</b>, for example <code>["forecast", "series", {store_id: 1}]</code>. Same key: answer from cache. New key (the filter changed): a new request. Going back to a page shows it instantly.</li>
+          <li><code>className</code> is HTML's <code>class</code>: it links an element to rules in the stylesheet.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c17">
+        <header><span class="num">Chapter 17</span><h2>Feature folders in the frontend</h2></header>
+        <p>The frontend mirrors the backend: by feature first.</p>
+        <pre><code>frontend/src/
+  main.tsx                     entry point: creates the query client and the router
+  app/App.tsx                  the shell: sidebar, navigation, route table
+  shared/
+    api/client.ts              the only code that calls fetch()
+    lib/format.ts              euros, percentages, dates, segment colours
+    ui/ui.tsx                  Card, Kpi, Badge, Select, Loaded
+    styles.css                 one stylesheet with design tokens
+  features/
+    catalog/                   api.ts, index.ts            (useMeta: stores and products)
+    overview/                  api.ts, OverviewPage.tsx
+    forecast/                  api.ts, ForecastPage.tsx, components/ForecastChart, WhatIfPanel, StockTable
+    segments/                  api.ts, index.ts, SegmentsPage.tsx, components/SegmentCard, SegmentMap, CategoryHeatTable
+    customers/                 api.ts, CustomersPage.tsx, components/CustomerList, CustomerDetail, OfferCard
+    model-quality/             api.ts, ModelQualityPage.tsx, components/ForecastQuality, SegmentationQuality, OfferQuality</code></pre>
+        <div class="tw"><table>
+          <tr><th>File in a feature</th><th>Role</th><th>Backend counterpart</th></tr>
+          <tr><td><code>api.ts</code></td><td>TypeScript types of the JSON, the request functions, and the query hooks</td><td><code>api/schemas.py</code> + <code>api/router.py</code></td></tr>
+          <tr><td><code>components/</code></td><td>Pieces of the screen. They receive data as props and draw it.</td><td>—</td></tr>
+          <tr><td><code>XxxPage.tsx</code></td><td>Owns the page's state, calls the hooks, arranges the components</td><td>—</td></tr>
+          <tr><td><code>index.ts</code></td><td>The feature's public surface: what other features may import</td><td>the ports</td></tr>
+        </table></div>
+        <h3>Rules</h3>
+        <ul>
+          <li>Only <code>shared/api/client.ts</code> calls the network. Features build typed functions on top of it.</li>
+          <li><code>shared/</code> never imports from <code>features/</code>.</li>
+          <li>A feature imports another feature only through its <code>index.ts</code> (customers uses <code>useSegments</code> from segments and <code>useMeta</code> from catalog).</li>
+          <li>Components do not fetch on their own unless they own that data (<code>StockTable</code> owns its filter and its query; <code>ForecastChart</code> only draws what it is given).</li>
+        </ul>
+        <h3>Walk through one feature: forecast</h3>
+        <ol>
+          <li><code>api.ts</code> declares <code>Series</code>, <code>Risk</code>, <code>WhatIf</code> and the hooks <code>useSeries</code>, <code>useRisks</code>, <code>useWhatIf</code>. If the backend renames a field, TypeScript reports every place that breaks.</li>
+          <li><code>ForecastPage.tsx</code> holds four pieces of state: store, category, product, discount. It calls <code>useSeries</code> with the filter.</li>
+          <li><code>ForecastChart</code> receives the series and an optional scenario, joins them into one row per week, and draws history, forecast, the shaded range and the scenario line.</li>
+          <li><code>WhatIfPanel</code> receives the discount, the result and callbacks. Pressing "Run scenario" calls <code>whatIf.mutate(...)</code>, which sends the POST request. (<code>useMutation</code> is for requests that do something; <code>useQuery</code> is for reading.)</li>
+          <li><code>StockTable</code> lists stock risks; clicking a row calls <code>onPick</code>, and the page sets store and product so the chart shows that series.</li>
+        </ol>
+        <p>On the customers page the filters live in the URL (<code>?segment=6&amp;page=2</code>), so a view can be bookmarked and the back button works.</p>
+        <div class="note fix"><b>Small problems on the way.</b> The type check failed once because the Vite config used a Node-only variable; it was removed. Installing recharts 2 prints a deprecation notice; it works, and moving to version 3 is a possible later task.</div>
+      </section>
+
+      <section class="step" id="c18">
+        <header><span class="num">Chapter 18</span><h2>Run and check the real app</h2></header>
+        <p>Three terminals:</p>
+        <pre><code># terminal 1 (once, and again whenever you change the pipeline)
+cd backend &amp;&amp; uv run python -m grocery.pipeline.run
+
+# terminal 1, afterwards
+uv run uvicorn grocery.api.app:app --reload
+
+# terminal 2
+cd frontend &amp;&amp; npm run dev</code></pre>
+        <p><code>&amp;&amp;</code> means "then, if the first command succeeded". Open http://localhost:5173.</p>
+        <p>What I checked in a browser after the restructuring:</p>
+        <ul>
+          <li>Overview: numbers load (revenue last 4 weeks €194,309); the table of twelve real branches with addresses.</li>
+          <li>Forecast: chart for all stores; for the Amsterdam store and semi-skimmed milk the product line shows "Albert Heijn · 1 l · €1.75 · real shelf price · Nutri-Score B · barcode"; the what-if returned a result.</li>
+          <li>Segments: six cards with the new names.</li>
+          <li>Customers: list filtered by segment from the URL; detail with offers, brand, size and reasons.</li>
+          <li>Model quality: all three sections.</li>
+          <li>Browser console: no errors.</li>
+        </ul>
+        <p>The segment map was also checked in the Docker build at http://localhost:8080 (chapter 19). Not checked: the heat table after the restructuring (it was checked in the first version and the code moved unchanged), phone-width layout on a real phone, other browsers.</p>
+        <p>The browser's developer tools are your debugger: right-click → Inspect. The <b>Console</b> tab shows errors; the <b>Network</b> tab shows every request to <code>/api/...</code> with its status code and JSON answer.</p>
+      </section>
+
+      <p class="part-title">Part 4 · Shipping</p>
+
+      <section class="step" id="c19">
+        <header><span class="num">Chapter 19</span><h2>Docker</h2></header>
+        <p class="files">Files: <code>backend/Dockerfile</code>, <code>frontend/Dockerfile</code>, <code>frontend/nginx.conf</code>, <code>docker-compose.yml</code>, <code>.github/workflows/ci.yml</code></p>
+        <div class="note why"><b>Verified on a Mac with Docker 29.1.</b> <code>docker compose build</code> built both images. <code>docker compose up -d</code> started three containers; the API answered after about a minute, because the backend first ran the whole pipeline against PostgreSQL (1,623,411 receipt lines, 16 tables). Through nginx on port 8080: the page loads, <code>/customers/17</code> also loads (the single-page-app fallback works), <code>/api/overview</code> returns data, the what-if call returns about 362 → 639 units, an unknown customer returns 404, and the segment map renders with no console errors. <code>docker compose restart backend</code> printed "Data already loaded, skipping pipeline", so data survives restarts. One thing to know: the Docker run is a separate database, so its numbers differ slightly from your local SQLite run (the range coverage, for example, can differ by a point) because the model trains on a different platform.</div>
+        <div class="note fix"><b>One trap.</b> Port 8000 must be free. If a local <code>uvicorn</code> is still running, Docker cannot start the backend. Stop the local server with Ctrl+C first.</div>
+        <p>A <b>container</b> is a small isolated computer-in-a-box that holds one program and everything it needs. An <b>image</b> is the recipe a container starts from. A <b>Dockerfile</b> builds an image. <b>docker compose</b> starts several containers together.</p>
+        <pre><code>docker compose up --build        # build the images and start everything
+docker compose ps                # what is running
+docker compose logs -f backend   # follow the API's output (Ctrl+C to stop following)
+docker compose down              # stop everything
+docker compose down -v           # stop and delete the database volume too</code></pre>
+        <p>Three containers:</p>
+        <div class="tw"><table>
+          <tr><th>Service</th><th>What</th><th>Address</th></tr>
+          <tr><td><code>db</code></td><td>PostgreSQL 16. Its data lives in a volume so it survives restarts.</td><td>inside the Docker network only</td></tr>
+          <tr><td><code>backend</code></td><td>Runs the pipeline if the database is empty, then the API</td><td>http://localhost:8000</td></tr>
+          <tr><td><code>frontend</code></td><td>nginx serving the built React files and forwarding <code>/api</code> to the backend</td><td>http://localhost:8080</td></tr>
+        </table></div>
+        <p>Looking inside PostgreSQL uses <code>psql</code>, its shell. The SQL is the same as in chapter 7; only the shell commands differ.</p>
+        <pre><code>docker compose exec db psql -U grocery -d grocery</code></pre>
+        <pre><code>\dt                          -- list tables        (SQLite: .tables)
+\d stores                    -- describe a table   (SQLite: .schema stores)
+SELECT COUNT(*) FROM offers;
+\q                           -- quit               (SQLite: .quit)</code></pre>
+        <p><b>CI</b> (continuous integration): <code>.github/workflows/ci.yml</code> tells GitHub to run the linter and tests for the backend and the type check and build for the frontend on every push. A green tick on GitHub tells a visitor the project works. It has not run yet because nothing is on GitHub.</p>
+      </section>
+
+      <section class="step" id="c20">
+        <header><span class="num">Chapter 20</span><h2>Git and GitHub</h2></header>
+        <p>Nothing is committed and there is no repository yet, as you asked. The commands:</p>
+        <pre><code>cd ~/"My IT"/ai-fullstack-portfolio/01-demand-forecasting-dashboard
+git init                              # make this folder a repository
+git status                            # what changed, what is staged
+git add backend/pyproject.toml        # stage one file for the next commit
+git add backend/grocery/shared        # or a folder
+git commit -m "Add shared config and database layer"
+git log --oneline                     # history, one line per commit</code></pre>
+        <p>When ready, create an empty repository on github.com, then:</p>
+        <pre><code>git branch -M main
+git remote add origin https://github.com/YOUR-NAME/albert-heijn-analytics-study.git
+git push -u origin main</code></pre>
+        <p>Before the first commit run <code>git status</code> and check that <code>.venv</code>, <code>node_modules</code>, <code>backend/data</code> and <code>backend/artifacts</code> are <b>not</b> listed. <code>.gitignore</code> excludes them.</p>
+        <h3>A commit order that tells the story</h3>
+        <ol>
+          <li>Project skeleton: <code>.gitignore</code>, <code>backend/pyproject.toml</code>, <code>.python-version</code>, <code>uv.lock</code>, <code>.env.example</code></li>
+          <li>Shared kernel: <code>grocery/shared/</code></li>
+          <li>Open data: <code>backend/open_data/</code> and <code>catalog/infrastructure/open_data_client.py</code></li>
+          <li>Catalog feature with its tests</li>
+          <li>Sales feature (simulated shoppers, weekly sales) with its tests</li>
+          <li>Forecasting: domain and tests</li>
+          <li>Forecasting: application and infrastructure</li>
+          <li>Segmentation feature</li>
+          <li>Offers feature</li>
+          <li>Pipeline composition root and <code>conftest.py</code></li>
+          <li>API: routers, schemas, <code>api/app.py</code>, customers and overview features, <code>test_api.py</code></li>
+          <li>Architecture test</li>
+          <li>Frontend setup: config files, <code>main.tsx</code>, <code>app/</code>, <code>shared/</code></li>
+          <li>One commit per frontend feature: catalog + overview, forecast, segments, customers, model quality</li>
+          <li>Docker and CI, after you have run them</li>
+          <li>README with a screenshot, and this journal</li>
+        </ol>
+        <p>Read each file before you commit it and change what you would do differently. In an interview you will be asked why a line is there.</p>
+      </section>
+
+      <section class="step" id="c21">
+        <header><span class="num">Chapter 21</span><h2>Rebuild from zero, and when things break</h2></header>
+        <p>On a new machine with uv and Node installed:</p>
+        <pre><code>cd backend
+uv sync
+uv run python -m grocery.pipeline.run
+uv run pytest
+uv run uvicorn grocery.api.app:app --reload</code></pre>
+        <pre><code>cd frontend
+npm install
+npm run dev</code></pre>
+        <div class="tw"><table>
+          <tr><th>You see</th><th>Cause</th><th>Fix</th></tr>
+          <tr><td><code>No module named grocery</code></td><td>Wrong folder</td><td><code>cd backend</code>, and use <code>uv run</code></td></tr>
+          <tr><td><code>no such table: stores</code>, or an empty app</td><td>The pipeline has not run</td><td><code>uv run python -m grocery.pipeline.run</code></td></tr>
+          <tr><td>"Could not load data … Is the API running on port 8000?"</td><td>The API is not started</td><td>Start uvicorn in another terminal</td></tr>
+          <tr><td><code>address already in use</code></td><td>A server is already running on that port</td><td>Find its terminal and press Ctrl+C</td></tr>
+          <tr><td>503 from the what-if tool</td><td>The model file is missing</td><td>Run the pipeline</td></tr>
+          <tr><td><code>vite: command not found</code></td><td>Packages not installed</td><td><code>npm install</code> inside <code>frontend/</code></td></tr>
+          <tr><td>A test in <code>test_architecture.py</code> fails</td><td>A file imports something its layer may not</td><td>Move the code to the right layer, or pass the dependency in through a port</td></tr>
+        </table></div>
+        <h3>Exercises that make it yours</h3>
+        <ol>
+          <li>Add a product slot (for example "kwark") to <code>assortment.py</code>, run the pipeline, find it in the app.</li>
+          <li>Write <code>SELECT</code> queries: the three customers with the highest weekly spend; the number of offers per segment.</li>
+          <li>Add an endpoint <code>GET /api/forecast/top-products</code> through all four layers: port method, SQL query, schema, route, test.</li>
+          <li>Write a second <code>ShopperSource</code> that reads receipts from a CSV file, and switch to it in <code>pipeline/run.py</code>.</li>
+          <li>Break the architecture on purpose: import <code>sqlalchemy</code> in a domain file and watch the test fail.</li>
+          <li>Add a column to the stock table in the frontend.</li>
+        </ol>
+        <h3>What is not done</h3>
+        <ul>
+          <li>The GitHub Actions workflow has never run (nothing is on GitHub yet). Docker was run once, on this Mac.</li>
+          <li>Receipts, stock and costs are simulated; 35 of 53 prices are estimates.</li>
+          <li>No login, no scheduled pipeline, no frontend tests.</li>
+          <li>The forecast range is too narrow (71% against a target of 80%).</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c22">
+        <header><span class="num">Chapter 22</span><h2>Words to know</h2></header>
+        <div class="tw"><table>
+          <tr><th>Word</th><th>Meaning</th></tr>
+          <tr><td>Adapter</td><td>A class that implements a port using a specific technology (SQL, scikit-learn, a file)</td></tr>
+          <tr><td>API</td><td>The set of requests a program accepts</td></tr>
+          <tr><td>Backtest</td><td>Testing a forecast on past weeks the model was not allowed to see</td></tr>
+          <tr><td>Baseline</td><td>A very simple method used as the bar to beat</td></tr>
+          <tr><td>Composition root</td><td>The one place where concrete classes are chosen and connected</td></tr>
+          <tr><td>CORS</td><td>The browser rule about calling a server on another address</td></tr>
+          <tr><td>Dependency injection</td><td>Giving a class what it needs from outside instead of letting it create it</td></tr>
+          <tr><td>Endpoint</td><td>One method + path the API answers, for example <code>GET /api/overview</code></td></tr>
+          <tr><td>Environment variable</td><td>A named setting given to a program from outside its code</td></tr>
+          <tr><td>Fixture</td><td>Setup code shared by tests</td></tr>
+          <tr><td>Foreign key</td><td>A column whose values must exist as a key in another table</td></tr>
+          <tr><td>Hook</td><td>A React function starting with <code>use</code> that gives a component state or data</td></tr>
+          <tr><td>JSON</td><td>The text format used to exchange data: <code>{"key": value}</code></td></tr>
+          <tr><td>k-means</td><td>An algorithm that splits points into k groups of similar points</td></tr>
+          <tr><td>Leakage</td><td>A model input that contains information from the future</td></tr>
+          <tr><td>Linter</td><td>A tool that reads code and reports likely mistakes</td></tr>
+          <tr><td>ORM</td><td>A library that maps database tables to classes</td></tr>
+          <tr><td>Port</td><td>An interface the application layer needs someone else to implement</td></tr>
+          <tr><td>Primary key</td><td>The column that identifies a row uniquely</td></tr>
+          <tr><td>Repository</td><td>The adapter that saves and loads a feature's data</td></tr>
+          <tr><td>Use case</td><td>A class that does one job of the application</td></tr>
+          <tr><td>WAPE</td><td>Total absolute forecast error as a share of total sales</td></tr>
+        </table></div>
+      </section>
+
+      <p class="part-title">Part 5 · Version 2</p>
+
+      <section class="step" id="c23">
+        <header><span class="num">Chapter 23</span><h2>What changed in Version 2</h2></header>
+        <p>Chapters 1 to 22 have been brought up to date with this version. This part explains what changed from the first version (5 stores, 2,000 shoppers, offers ranked by a hand-weighted blend, 14.4% forecast error, 41.9% hit rate) and why.</p>
+        <div class="tw"><table>
+          <tr><th></th><th>Version 1</th><th>Version 2</th></tr>
+          <tr><td>Branches</td><td>5 real stores</td><td>12 real stores, each with a catchment type</td></tr>
+          <tr><td>Shoppers</td><td>2,000, one mix for all stores</td><td>3,600, the mix depends on the branch</td></tr>
+          <tr><td>Offer ranking</td><td>Weights 0.7 / 0.2 / 0.1 chosen by hand</td><td>A model that learns from past windows</td></tr>
+          <tr><td>Flyer</td><td>none</td><td>Weekly flyer with discount ladder, branch orders and a personal order per customer</td></tr>
+          <tr><td>Branch analysis</td><td>a table of addresses</td><td>Trend, category and customer mix against the network, stock alerts, written findings</td></tr>
+          <tr><td>Tables</td><td>13</td><td>16 (<code>flyer_items</code>, <code>flyer_orders</code>, <code>customer_flyer</code> added; <code>stores</code> gained <code>catchment</code>)</td></tr>
+          <tr><td>Backend tests</td><td>102</td><td>171</td></tr>
+        </table></div>
+        <div class="note fix"><b>Lesson about open data.</b> Open Food Facts lists a chain's products from every country it sells in, so the search has to be limited to the Netherlands. Always check what a public dataset actually contains before trusting a filter by name.</div>
+      </section>
+
+      <section class="step" id="c24">
+        <header><span class="num">Chapter 24</span><h2>Twelve branches</h2></header>
+        <p class="files">Files: <code>features/catalog/domain/assortment.py</code> (<code>BRANCH_PLAN</code>, <code>choose_stores</code>), <code>features/sales/infrastructure/simulated_shoppers.py</code> (<code>CATCHMENT_TILT</code>), <code>features/branches/</code> (all four layers).</p>
+        <h3>Choosing the branches</h3>
+        <p>For each of 12 cities the code picks one real Albert Heijn store from the OpenStreetMap snapshot (the one with the lowest official store number). Each city also has a share of customers and a <b>catchment type</b>:</p>
+        <div class="tw"><table>
+          <tr><th>Type</th><th>Cities</th><th>What the simulation assumes</th></tr>
+          <tr><td>metropolitan</td><td>Amsterdam, Rotterdam, Den Haag, Utrecht</td><td>more premium foodies, convenience and health shoppers; fewer families</td></tr>
+          <tr><td>student</td><td>Groningen, Nijmegen, Maastricht</td><td>more convenience shoppers and deal hunters; far fewer families</td></tr>
+          <tr><td>family</td><td>Almere, Breda</td><td>almost twice as many family shoppers</td></tr>
+          <tr><td>regional</td><td>Eindhoven, Tilburg, Arnhem</td><td>a few more deal hunters, fewer premium shoppers</td></tr>
+        </table></div>
+        <div class="note open"><b>Say this plainly.</b> The cities are real. The catchment types and the multipliers are my assumptions, put into the simulation so that branches differ. When the branch page says "Deal hunters are over-represented in Groningen", that is the simulation giving back what was put in. With real branch sales the same page would show real differences.</div>
+        <h3>How a customer gets a type</h3>
+        <pre><code># simulated_shoppers.py
+store_pos = rng.choice(len(stores), size=C, p=stores["customer_share"])   # 1. pick a home branch
+odds = base[None, :] * tilt                                               # 2. archetype shares x branch tilt
+cumulative = (odds / odds.sum(axis=1, keepdims=True)).cumsum(axis=1)[store_pos]
+arch_idx = (rng.random(C)[:, None] > cumulative).sum(axis=1)              # 3. draw the archetype</code></pre>
+        <p>Step 3 is "inverse transform sampling": draw one random number between 0 and 1 and count how many cumulative probabilities it exceeds. That index is the archetype.</p>
+        <p class="lbl">Look at the branches in the database</p>
+        <pre><code>cd backend
+sqlite3 -header -column data/grocery.db "SELECT id, city, catchment, store_number FROM stores;"</code></pre>
+        <h3>The analysis</h3>
+        <p><code>features/branches</code> is a read-only feature like <code>overview</code>. Its SQL adapter (<code>infrastructure/sql_queries.py</code>) joins weekly sales, transactions, customers, segments, forecasts and stock risks into one table of branch numbers. The business rules that turn numbers into sentences are in <code>domain/insights.py</code>, pure Python with no database, so they are tested with small invented inputs.</p>
+        <div class="tw"><table>
+          <tr><th>Measure</th><th>Meaning</th></tr>
+          <tr><td>Spend index</td><td>Revenue per customer of the branch divided by the network's, times 100. 100 = average, 127 = 27% above.</td></tr>
+          <tr><td>Category / customer index</td><td>Share of this branch's sales (or customers) divided by the network share, times 100. 200 = twice as much as usual.</td></tr>
+          <tr><td>Trend</td><td>Revenue of the last 4 weeks against the 4 before.</td></tr>
+          <tr><td>Stock alerts</td><td>Products with under 2 weeks of cover (may run out) or over 6 weeks (surplus).</td></tr>
+        </table></div>
+        <p class="lbl">Try it</p>
+        <pre><code>curl -s http://localhost:8000/api/branches/6 | python3 -m json.tool | head -40</code></pre>
+        <p class="lbl">Example findings for Groningen (a real run of the code)</p>
+        <pre><code>Revenue changed +4.0% over the last 4 weeks, ahead of the network (-3.1%).
+Deal hunters are over-represented here (31% of customers against 19%): tailor local promotions to them.
+7 products are likely to run out within 2 weeks, starting with Roomboter, Hummus, Baby romaine.
+9 products hold more than 6 weeks of stock, for example Munt, Aardbeien, Gravad lachs: candidates for the flyer or a local offer.</code></pre>
+        <p>The page also lists, per branch, the flyer preparation: how many units to add to the shelf for each flyer product (chapter 26).</p>
+      </section>
+
+      <section class="step" id="c25">
+        <header><span class="num">Chapter 25</span><h2>A learned offer model</h2></header>
+        <p class="files">Files: <code>features/offers/domain/features.py</code> (windows, features), <code>application/use_cases.py</code>, <code>infrastructure/sklearn_propensity.py</code>, <code>tests/test_offer_model.py</code>.</p>
+        <p>In Version 1 the score of a product for a customer was <code>0.7 x own history + 0.2 x similar products + 0.1 x segment</code>, with weights I chose while looking at the test result. That is a weak spot: the number is slightly optimistic. Version 2 replaces the weights with a model that <b>learns</b> them.</p>
+        <h3>The question the model answers</h3>
+        <p>"This customer has not bought this product in the last 26 weeks. Will they buy it in the next 4 weeks?" Every pair of customer and product that fits this description is one training row, with answer 1 (bought) or 0 (not bought).</p>
+        <h3>Windows: how to learn without cheating</h3>
+        <pre><code>weeks:   ... [  features from here  ] | [ answers from here ]
+                                    ^ cut date          (4 weeks after the cut)</code></pre>
+        <p>A <code>Window</code> is built at a <b>cut date</b>. Features use only purchases before it; the answers come from the 4 weeks after it. The model is trained on windows cut 4, 8 and 12 weeks before the end of the data. Offers for next week come from scoring a window cut today, whose answers do not exist yet. For the offline test the last 4 weeks are hidden, so the training windows are cut even earlier. The model never sees the weeks it is judged on.</p>
+        <div class="note why"><b>Leakage.</b> If a feature contained anything from after the cut date, the model would look excellent in the test and fail in real life. A unit test (<code>test_a_window_only_sees_the_past_and_labels_come_from_the_next_4_weeks</code>) checks that purchases after the cut date never appear in the features.</div>
+        <h3>The 15 features</h3>
+        <ul>
+          <li>Own history, similar products (item-to-item collaborative filtering), segment popularity: the three old signals, now inputs instead of weighted parts.</li>
+          <li><b>Bought together:</b> a market-basket signal. For two products, "lift" = how often they share a visit divided by how often chance alone would put them together. A customer scores high on products that go with what is in their last baskets.</li>
+          <li>Weeks bought, weeks since last purchase, how regular the habit was, the customer's share of spend in that category.</li>
+          <li>Product popularity, price, tier, category.</li>
+          <li>The customer's promotion share, weeks since last visit and visits per week, all as of the cut date.</li>
+        </ul>
+        <p>The model is a <code>HistGradientBoostingClassifier</code> from scikit-learn behind the <code>PropensityModel</code> port, so another model is a new adapter and no use case changes.</p>
+        <p class="lbl">Run only these tests</p>
+        <pre><code>cd backend
+uv run pytest tests/test_offer_model.py -v</code></pre>
+        <h3>Result</h3>
+        <div class="tw"><table>
+          <tr><th>Ranking</th><th class="r">Hit rate</th></tr>
+          <tr class="hi"><td>Learned propensity model (used in the app)</td><td class="r">42.2%</td></tr>
+          <tr><td>Own history only</td><td class="r">41.0%</td></tr>
+          <tr><td>Old hand-weighted blend</td><td class="r">39.7%</td></tr>
+          <tr><td>Similar products only</td><td class="r">18.0%</td></tr>
+          <tr><td>Segment popularity only</td><td class="r">17.1%</td></tr>
+          <tr><td>Random</td><td class="r">17.0%</td></tr>
+          <tr><td>Most popular products</td><td class="r">16.2%</td></tr>
+        </table></div>
+        <div class="note open"><b>How to read it.</b> 3,198 customers were judged, so a difference of about 1 point is within chance. The learned model is 1.2 points ahead of own history: encouraging, not proof. It is clearly ahead of the old blend (2.5 points) and far ahead of bestsellers. Its real gain is method: the weights come from earlier windows, not from the test you report. Each cross-sell offer now also shows the model's estimate, for example "The model gives it a 5% chance in the next 4 weeks".</div>
+      </section>
+
+      <section class="step" id="c26">
+        <header><span class="num">Chapter 26</span><h2>The weekly flyer</h2></header>
+        <p class="files">Files: <code>features/flyer/domain/selection.py</code> (the rules), <code>application/use_cases.py</code> (<code>BuildFlyer</code>), <code>infrastructure/</code> (tables, queries), <code>api/</code>, <code>tests/test_flyer.py</code>. The personal order of the flyer is in <code>features/offers/domain/flyer_match.py</code>.</p>
+        <p>A supermarket flyer (the weekly folder with offers) is decided by a category manager. The code does the same with explicit rules, so that every choice has a written reason.</p>
+        <h3>Step by step</h3>
+        <ol>
+          <li><b>Predict.</b> Load the trained demand model. For the flyer week, predict the units of every store and product with no promotion, and again with 15%, 20% and 25% off. Add up over stores.</li>
+          <li><b>Block.</b> Skip products already on promotion that week, or promoted in the last 3 weeks (promoting too often teaches customers to wait for a discount).</li>
+          <li><b>Compute the ladder.</b> For every product and discount: extra units, extra revenue and extra gross margin compared with no promotion. Discounts that push the price below cost + 5% are not allowed.</li>
+          <li><b>Choose the discount</b> with the highest extra margin.</li>
+          <li><b>Score.</b> Extra margin, raised up to 50% when branches hold surplus stock, lowered when branches may run out. Products at stock-out risk in more than half of their volume are dropped.</li>
+          <li><b>Select.</b> The best 12, at most 3 per category.</li>
+          <li><b>Fill with traffic builders.</b> If fewer than 12 products add margin, up to 4 products fill the rest that win clearly more units and revenue at a small margin cost. They carry a different label so nobody mistakes them for margin drivers.</li>
+          <li><b>Branch orders.</b> For each flyer product and branch: the high-demand forecast (p90) minus stock on hand, never below zero.</li>
+        </ol>
+        <p class="lbl">See the result</p>
+        <pre><code>sqlite3 -header -column data/grocery.db "SELECT f.rank, p.name, f.role, f.discount, round(f.uplift,2) AS uplift, round(f.extra_margin) AS margin FROM flyer_items f JOIN products p ON p.id = f.product_id ORDER BY rank;"
+curl -s http://localhost:8000/api/flyer | python3 -m json.tool | head -60</code></pre>
+        <h3>Result of the current run</h3>
+        <p>Flyer week of 9 November 2026: 8 margin drivers add about EUR 149 gross margin; 4 traffic builders (halfvolle melk, snelkook, tomaat, volle yoghurt) cost about EUR 145 and win about EUR 1,300 extra revenue. The net margin is close to zero.</p>
+        <div class="note fix"><b>A bug the numbers revealed.</b> My first version offered 10%, 15%, 20%, 25% and 30%, and every item got 10%. The cause: the model was trained on promotions of 15, 20 and 25% only. A tree model cannot extrapolate, so asked about 10% it answers as for 15%, and the cheaper discount always looked better. The flyer now uses only the levels the model has seen. Lesson: when an optimiser always picks an edge of its range, suspect the model before believing the answer.</div>
+        <div class="note open"><b>Say this plainly.</b> Even with 15%, 20% and 25% the model barely distinguishes depths (units rise about the same at each), so the shallowest allowed discount wins everywhere. The model learned "promotion or not" far better than "how deep". The page shows the whole ladder per item so you can see this. A real fix needs price-elasticity modelling or promotion experiments. There is also no cannibalisation (a promoted product taking sales from a substitute) and no halo effect.</div>
+        <h3>The personal side</h3>
+        <ul>
+          <li>Personal offers never repeat a flyer product: the flyer already gives everyone that discount (<code>flyer_products</code> in <code>build_offers</code>). A test checks that the two sets never overlap.</li>
+          <li>Each customer sees the 6 flyer items that fit them best first: ranked by affinity (own history, similar products, segment), stored in <code>customer_flyer</code>, shown on the customer page.</li>
+          <li>The flyer page names the segment that likes each item most: the share of that segment's customers who have the item in their top 3.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c27">
+        <header><span class="num">Chapter 27</span><h2>Two new pages in React</h2></header>
+        <p>Adding a feature to the frontend follows the same recipe as in chapter 17. For the flyer page:</p>
+        <ol>
+          <li><code>src/features/flyer/api.ts</code>: the TypeScript types that mirror the Pydantic schemas of <code>flyer/api/schemas.py</code>, and one hook per endpoint (<code>useFlyer</code>, <code>useFlyerOrders</code>) built on <code>useQuery</code>.</li>
+          <li><code>FlyerPage.tsx</code>: reads the hook, shows loading and errors with the shared <code>Loaded</code> component, then renders KPI tiles, one card per flyer item and the table of excluded products.</li>
+          <li><code>app/App.tsx</code>: one <code>NAV</code> entry and one <code>&lt;Route path="/flyer" element={&lt;FlyerPage /&gt;} /&gt;</code>.</li>
+          <li>Styles for the new cards are appended to <code>shared/styles.css</code>.</li>
+        </ol>
+        <p>The branches page is the same recipe with one twist: the route <code>/branches/:id</code> renders the same page, which reads <code>id</code> with <code>useParams()</code> and shows the detail next to the list. Selecting a branch changes the URL, so a branch can be bookmarked or shared.</p>
+        <p class="lbl">Check that everything compiles</p>
+        <pre><code>cd frontend
+npx tsc --noEmit      # type check, prints nothing when all is well
+npm run build</code></pre>
+        <div class="note fix"><b>A stale server looks like a bug.</b> After I added fields to the flyer API, the page showed "NaN" in the margin tile. The frontend was right; the running API process still had the old code and sent no such fields. Restart the API after a backend change (or run it with <code>--reload</code>).</div>
+      </section>
+
+      <section class="step" id="c28">
+        <header><span class="num">Chapter 28</span><h2>Rebuilding after changes</h2></header>
+        <p>If you start Docker and the dashboard looks unchanged, the images are old. Docker keeps the images it built earlier and does not notice that your code changed.</p>
+        <pre><code>docker compose up --build</code></pre>
+        <p><code>--build</code> rebuilds the images from the current code first. Without it you run what was built last time. Useful related commands:</p>
+        <div class="tw"><table>
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td><code>docker compose ps</code></td><td>Lists the containers and whether they run</td></tr>
+          <tr><td><code>docker compose logs -f backend</code></td><td>Shows what the backend prints, live (the pipeline steps appear here on first start)</td></tr>
+          <tr><td><code>docker compose down</code></td><td>Stops and removes the containers; the database volume stays</td></tr>
+          <tr><td><code>docker compose down -v</code></td><td>Also deletes the volumes: the PostgreSQL data is gone and the next start rebuilds it</td></tr>
+        </table></div>
+        <h3>Old data, new code</h3>
+        <p>The backend container starts with <code>python -m grocery.pipeline.run --if-empty</code>, which skips the pipeline when the database already has data. That is a trap after a change that adds tables: the old data is "there", but the new tables are not. The pipeline therefore writes a <code>schema_version</code> number into its run report, and <code>--if-empty</code> skips only when the stored number equals the one in the code (<code>SCHEMA_VERSION</code> in <code>pipeline/run.py</code>). Raise that number whenever tables change.</p>
+        <div class="note why"><b>Why not always rebuild?</b> The pipeline takes about a minute. Restarting the stack should be instant when nothing changed, so the check exists only to catch a database built by older code.</div>
+      </section>
+
+
+      <section class="step" id="c29">
+        <header><span class="num">Chapter 29</span><h2>Browsing the dataset in the UI</h2></header>
+        <p class="files">Files: <code>features/dataset/</code> (domain, application, infrastructure, api), <code>frontend/src/features/dataset/</code>, <code>tests/test_dataset.py</code>. Page: http://localhost:8080/data</p>
+        <p>Until now the data lived only in the database and in the JSON of the API. The <b>Dataset</b> page shows it: the 16 tables on the left, each with its row count and a badge saying where the data comes from; on the right a description, the column names and types, and the rows in pages of 25, 50 or 100.</p>
+        <div class="tw"><table>
+          <tr><th>Badge</th><th>Tables</th><th>Meaning</th></tr>
+          <tr><td>real</td><td><code>stores</code>, <code>products</code></td><td>From open data (OpenStreetMap, Open Food Facts). Costs, catchment types and 35 estimated prices are still my assumptions; the table note says so.</td></tr>
+          <tr><td>simulated</td><td><code>customers</code>, <code>promo_calendar</code>, <code>transactions</code>, <code>weekly_sales</code></td><td>Generated by this project's shopper simulation.</td></tr>
+          <tr><td>model output</td><td>everything else</td><td>Computed by a model or a rule from the tables above.</td></tr>
+        </table></div>
+        <h3>How it is built</h3>
+        <ul>
+          <li><b>domain/catalogue.py</b>: a plain Python list: for each table its feature, origin, "one row is" and a note. It is also an <b>allow-list</b>: the API only serves names in this list.</li>
+          <li><b>infrastructure/sql_queries.py</b>: reads the table definitions SQLAlchemy already holds (<code>Base.metadata.tables</code>), counts rows with <code>SELECT count(*)</code>, and pages with <code>ORDER BY primary key LIMIT n OFFSET (page-1)*n</code>. No SQL is ever built from user text.</li>
+          <li><b>api/router.py</b>: <code>GET /api/dataset</code> (all tables) and <code>GET /api/dataset/{table}?page=2&amp;size=50</code> (one page).</li>
+          <li><b>frontend</b>: <code>api.ts</code> has two hooks; <code>DatasetPage.tsx</code> renders the list and the table. <code>keepPreviousData</code> keeps the old rows on screen while the next page loads, so paging does not flicker. The route <code>/data/:table</code> makes a table linkable.</li>
+        </ul>
+        <p class="lbl">Try it from the terminal</p>
+        <pre><code>curl -s "http://localhost:8000/api/dataset/stores?size=3" | python3 -m json.tool | head -30
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:8000/api/dataset/sqlite_master   # 404</code></pre>
+        <div class="note why"><b>Why an allow-list?</b> A page that takes a table name from the URL is an invitation to type <code>users</code> or something worse. Because only catalogued names pass, and the SQL is made from table objects and not from text, there is nothing to inject. A test tries it.</div>
+        <div class="note open"><b>Limit.</b> Paging with OFFSET gets slower deep into <code>transactions</code> (1.6 million rows). That is fine for browsing; a real data explorer would page by key ("rows after id 1000") and add search and filters.</div>
+      </section>
+
+      <section class="step" id="c30">
+        <header><span class="num">Chapter 30</span><h2>Search by meaning (RAG, step 1)</h2></header>
+        <p class="files">Files: <code>features/assistant/</code> (all four layers), <code>grocery/pipeline/index_docs.py</code>, <code>frontend/src/features/assistant/</code>, <code>tests/test_assistant.py</code>. Page: /assistant</p>
+        <p><b>RAG</b> (retrieval-augmented generation) means: before a language model answers, first <i>retrieve</i> the passages of your own documents that are relevant, then let the model <i>generate</i> an answer from them. The model then answers from your text instead of from memory, and can cite where each statement came from. This chapter builds the first half, retrieval. The answer-writing model comes next.</p>
+        <h3>The pieces, in the order a question travels</h3>
+        <ol>
+          <li><b>Chunking</b> (<code>domain/chunking.py</code>): the README and the build journal are cut into 139 pieces of at most 900 characters, each under its own heading. Code listings are skipped because they match on noise.</li>
+          <li><b>Embedding</b> (<code>infrastructure/fastembed_embedder.py</code>): a Hugging Face model, <code>BAAI/bge-small-en-v1.5</code> (about 130 MB), turns every chunk into 384 numbers, a <b>vector</b>. Texts with similar meaning get vectors pointing the same way. The model runs on your own CPU through <code>fastembed</code>; no text leaves the machine.</li>
+          <li><b>Index</b> (<code>doc_chunks</code> table): the chunks and their vectors are stored in the same database as everything else. The vector is packed as raw bytes in one column.</li>
+          <li><b>Search</b> (<code>domain/ranking.py</code>): the question is embedded the same way, and the chunks whose vectors have the highest <b>cosine similarity</b> (the angle between two vectors; 1 means identical direction) come back, best first.</li>
+        </ol>
+        <p class="lbl">Build the index and measure it</p>
+        <pre><code>cd backend
+uv run python -m grocery.pipeline.index_docs --eval</code></pre>
+        <p class="lbl">You see (the first run also downloads the model)</p>
+        <pre><code>Indexed 139 chunks from README.md, backend/open_data/README.md, docs/build-journal.html (384 dimensions, 6.0s)
+Questions: 28
+  answer in top 1: 60.7%
+  answer in top 3: 82.1%
+  answer in top 5: 92.9%
+  mean reciprocal rank: 0.735</code></pre>
+        <p class="lbl">Try it in the terminal</p>
+        <pre><code>uv run uvicorn grocery.api.app:app --port 8000
+curl -s "http://localhost:8000/api/assistant/search?q=why%20does%20docker%20show%20old%20code&amp;k=2"</code></pre>
+        <h3>How the search is judged</h3>
+        <p><code>domain/questions.py</code> holds 28 questions I wrote by hand, each with a phrase that proves the right passage was found. "Top 3: 82%" means that for 82% of questions the right passage was among the 3 returned. The metric <b>MRR</b> (mean reciprocal rank) averages 1 / (position of the first correct passage), so it rewards putting the right one first.</p>
+        <div class="note open"><b>Say this plainly.</b> Two questions miss even at 5. One asks why the flyer uses only 15, 20 and 25% discounts: the search returned general flyer text and not the short passage about trees that cannot extrapolate. The other asks how the simulation picks a shopper type and got the chapter on the simulation instead of the paragraph on sampling. I did not change the questions to make them pass. With only 28 questions, one question is 3.6 points, so treat differences of a few points as noise. Phrases like "gradient boosting" or "74.5%" also appear in several chunks, which makes those questions easier than the others.</div>
+        <div class="note why"><b>Why test with a fake embedder?</b> <code>tests/test_assistant.py</code> replaces the Hugging Face model with a three-word counter. The tests check <i>our</i> logic (chunk sizes, ranking order, metrics, the empty-index error) quickly and without a download. Whether the real model is good is what the 28-question measurement is for.</div>
+        <h3>Making it work in Docker</h3>
+        <p>Three problems had to be solved, because the container only sees what is copied into it:</p>
+        <ul>
+          <li><b>The documents are outside <code>backend/</code>.</b> The backend image used to be built from the <code>backend</code> folder only. <code>docker-compose.yml</code> now builds with <code>context: .</code> (the whole project) and <code>dockerfile: backend/Dockerfile</code>, and the Dockerfile copies the README and the journal into <code>/app/knowledge</code>. A root <code>.dockerignore</code> keeps the build context small (no <code>.git</code>, no <code>node_modules</code>, no local database).</li>
+          <li><b>The model must be there without the internet.</b> A <code>RUN python -c "...TextEmbedding(...)"</code> line downloads the 130 MB model <i>while the image is built</i> into <code>/app/models</code>. That layer is cached, so rebuilding after a code change does not download again. The cost: the backend image grew to about 1 GB (onnxruntime and the model).</li>
+          <li><b>The index must match the documents.</b> The start command now runs <code>index_docs</code> (about 5 seconds) before the API on every start. Editing the journal means rebuilding the image, because the documents are copied in at build time.</li>
+        </ul>
+        <p>Because the new table raised <code>SCHEMA_VERSION</code> to 4, the first start with the new image rebuilt the database (about a minute), as designed in chapter 28.</p>
+        <p class="lbl">Check it</p>
+        <pre><code>docker compose up --build
+curl -s "http://localhost:8080/api/assistant/search?q=why%20does%20docker%20show%20old%20code&amp;k=2"</code></pre>
+        <h3>What is not done yet</h3>
+        <ul>
+          <li>No answer-writing model: you see the evidence, not a written answer.</li>
+          <li>Documents only: nothing from the database (offers' reasons, flyer reasons) is indexed yet, and numbers will come from API calls, not from search.</li>
+          <li>Docker: done, see below.</li>
+        </ul>
+      </section>
+
+      <section class="step" id="c31">
+        <header><span class="num">Chapter 31</span><h2>Light and dark mode</h2></header>
+        <p class="files">Files: <code>frontend/src/shared/styles.css</code>, <code>shared/lib/theme.ts</code>, <code>shared/ui/ThemeToggle.tsx</code>, <code>index.html</code>, <code>nginx.conf</code></p>
+        <h3>The look</h3>
+        <p>I first tried a "warm paper" redesign (terracotta, serif headings, coffee-brown dark mode) and did not keep it: it was a matter of taste, and the plain defaults read better. The app now uses neutral standard palettes: white and light grey with a standard blue accent in light mode; near-black and dark grey with a lighter blue in dark mode; system fonts; the usual green, red and amber for good, bad and warning. Segment colours are a standard categorical set (blue, red, green, amber, violet, cyan, pink, lime), lighter in dark mode.</p>
+        <h3>Design tokens: why dark mode was cheap</h3>
+        <p>Every colour in the app is a CSS variable (<code>--bg</code>, <code>--ink</code>, <code>--accent</code> ...) defined once at the top of <code>styles.css</code>. The charts already read those variables (<code>stroke="var(--line)"</code>), so only a handful of hard-coded colours had to change: the segment colours became <code>var(--seg-1)</code> to <code>var(--seg-8)</code>, and the heat table now mixes the theme's good/bad colour with <code>color-mix()</code> instead of a fixed rgba.</p>
+        <pre><code>:root { --bg: #f6f1e7; --ink: #2b2118; ... }                       /* light values */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #1a1511; --ink: #f0e6d5; ... }   /* system says dark */
+}
+:root[data-theme="dark"] { --bg: #1a1511; --ink: #f0e6d5; ... }            /* user picked dark */</code></pre>
+        <p>Dark accents are lighter than light-mode ones, because a dark blue on a dark background would be unreadable. Changing the whole look later means editing only these variables: that is the point of tokens, and it is how the warm experiment could be removed in minutes.</p>
+        <h3>The toggle</h3>
+        <ul>
+          <li><b>Auto</b> (default): nothing is stored and the operating system's setting decides.</li>
+          <li><b>Light / Dark</b>: <code>theme.ts</code> sets <code>data-theme</code> on the <code>&lt;html&gt;</code> element and remembers the choice in <code>localStorage</code> (inside <code>try/catch</code>, because a private window can block storage).</li>
+          <li>A tiny inline script in <code>index.html</code> applies the saved choice <i>before</i> the page paints, so a dark-mode user never sees a white flash.</li>
+        </ul>
+        <div class="note fix"><b>The cache trap, again.</b> After a rebuild the browser may keep the old page. <code>nginx.conf</code> now sends <code>Cache-Control: no-cache</code> for <code>index.html</code> and a one-year <code>immutable</code> for the hashed files under <code>/assets/</code>. Also: after <code>docker compose up --build</code> wait about 15 seconds before refreshing, because the backend restarts and re-indexes the documents; until then nginx answers 502.</div>
+        <div class="note open"><b>Checked:</b> overview, branches, flyer and segments in light and dark in a browser, plus the toggle. Not checked: every page at every size, and printing. Fonts are the operating system's, so nothing is downloaded.</div>
+      </section>
+    </main>
+  </div>
+</div>

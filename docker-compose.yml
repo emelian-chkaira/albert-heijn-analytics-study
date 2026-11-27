@@ -1,0 +1,44 @@
+# One command starts everything:  docker compose up --build
+# Then open http://localhost:8080  (API docs: http://localhost:8000/docs)
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: grocery
+      POSTGRES_PASSWORD: grocery   # local development only
+      POSTGRES_DB: grocery
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grocery"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .                       # whole project: the image also carries the docs to search
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://grocery:grocery@db:5432/grocery
+      ARTIFACTS_DIR: /artifacts
+      CORS_ORIGINS: http://localhost:8080
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # optional, taken from your shell
+    volumes:
+      - artifacts:/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  db_data:
+  artifacts:

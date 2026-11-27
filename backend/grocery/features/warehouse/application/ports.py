@@ -1,0 +1,26 @@
+"""What the web layer may ask about the analysis datasets."""
+
+from pathlib import Path
+from typing import Protocol
+
+import pandas as pd
+
+
+class MartWriter(Protocol):
+    def write(self, frames: dict[str, pd.DataFrame]) -> dict[str, int]: ...
+
+
+class DataQueries(Protocol):
+    def datasets(self) -> list[dict]: ...
+
+    def rows(self, key: str, page: int, size: int) -> dict: ...
+
+    def profile(self, key: str) -> dict: ...
+
+    def query(self, key: str, sql: str) -> dict: ...
+
+    def export_csv(self, key: str, sql: str) -> str: ...
+
+    def upload(self, filename: str, path: Path) -> dict: ...
+
+    def delete(self, key: str) -> None: ...
