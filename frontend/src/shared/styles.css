@@ -356,3 +356,5 @@ tbody tr:hover td { background: var(--surface-2); }
   .data-tables { flex-direction: row; overflow-x: auto; }
   .data-tables button { min-width: 160px; }
 }
+
+.demo-notice { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }

@@ -157,6 +157,25 @@ The first start takes about two minutes. Port 8000 must be free. After changing 
 **AI analyst with Claude (optional):** set `ANTHROPIC_API_KEY` in `backend/.env`. Your questions and the query results the model asks for are then sent to Anthropic, and usage is billed to your account.
 </details>
 
+<details>
+<summary><b>Put a public demo online (Google Cloud Run)</b></summary>
+
+The root `Dockerfile` builds one container with the pages, the API, the data and the models. It starts in
+**public demo mode**: visitors can explore and calculate, but cannot save, upload, publish or delete, and the
+AI analyst never calls a paid service.
+
+In [Google Cloud Shell](https://shell.cloud.google.com), with a project that has billing enabled:
+
+```bash
+git clone https://github.com/emelian-chkaira/albert-heijn-analytics-study
+cd albert-heijn-analytics-study
+gcloud run deploy albert-heijn-study --source . --region europe-west4 --allow-unauthenticated --memory 2Gi --max-instances 1
+```
+
+Light use should fit Cloud Run's free allowance, but storing the container image can cost a little each month.
+Set a budget alert. The server sleeps when idle, so the first visit after a pause is slow.
+</details>
+
 **Tests and checks**
 
 ```bash
@@ -252,7 +271,7 @@ frontend/src/
 - **A/B experiments are simulated.** No real shoppers are assigned to groups.
 - **35 of 53 prices are estimates,** and volunteer-entered product data has gaps.
 - **Prediction range is too narrow** (74.5% against 80%). Next: conformal calibration.
-- **No login.** Anyone who can reach the API can read the data, upload and delete datasets, publish a flyer and edit KPIs, so do not put it on the internet as it is.
+- **No login.** On a normal copy anyone who can reach the API can upload, delete, publish and edit, so put it on the internet only in public demo mode (`PUBLIC_DEMO=true`), which refuses every change.
 - **Pipeline is run by hand.** Next: a weekly job and model versioning.
 - **The Docker build has not been re-tested** since the latest features were added.
 

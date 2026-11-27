@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
+from grocery.api.hosting import add_mode, add_web_pages
 from grocery.features.analyst.api import router as analyst
 from grocery.features.analyst.infrastructure.analyst import AgentAnalyst
 from grocery.features.assistant.api import router as assistant
@@ -137,9 +138,9 @@ def _promotion_review(session: Session = Depends(get_session)) -> ReviewPromotio
 
 def _analyst() -> AgentAnalyst:
     settings = get_settings()
-    return AgentAnalyst(
-        _store(), settings.anthropic_api_key, settings.llm_model, settings.llm_effort
-    )
+    # A public demo never calls Claude: strangers must not spend the owner's money.
+    key = None if settings.public_demo else settings.anthropic_api_key
+    return AgentAnalyst(_store(), key, settings.llm_model, settings.llm_effort)
 
 
 def create_app() -> FastAPI:
@@ -222,6 +223,11 @@ def create_app() -> FastAPI:
         experiments,
     ):
         app.include_router(feature.router)
+
+    settings = get_settings()
+    add_mode(app, settings.public_demo)
+    if settings.frontend_dir:
+        add_web_pages(app, settings.frontend_dir)   # last: it answers every other address
     return app
 
 

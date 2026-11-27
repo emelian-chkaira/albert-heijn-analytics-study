@@ -5,7 +5,7 @@
 **/__pycache__
 **/.pytest_cache
 **/.ruff_cache
-frontend
+frontend/dist
 backend/data
 backend/artifacts
 backend/tests

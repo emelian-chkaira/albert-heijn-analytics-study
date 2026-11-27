@@ -14,6 +14,7 @@ import ForecastPage from "../features/forecast/ForecastPage";
 import ModelQualityPage from "../features/model-quality/ModelQualityPage";
 import OverviewPage from "../features/overview/OverviewPage";
 import SegmentsPage from "../features/segments/SegmentsPage";
+import { DemoNotice } from "./DemoNotice";
 import Tour from "../features/tour/Tour";
 import { longDate, num } from "../shared/lib/format";
 import { usePersisted } from "../shared/lib/usePersisted";
@@ -130,6 +131,7 @@ export default function App() {
         <p className="disclaimer">Independent study project. Not affiliated with Albert Heijn.</p>
       </aside>
       <main key={pathname.split("/")[1]} className="page">
+        <DemoNotice />
         <Suspense fallback={<p className="state">Loading…</p>}>
         <Routes>
           <Route path="/statistics" element={<LearnPage />} />

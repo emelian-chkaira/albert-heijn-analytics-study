@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     max_upload_mb: int = 200
+    # For a copy on the public internet: nothing can be changed and no paid service is used.
+    public_demo: bool = False
+    # Folder with the built web pages; when set, the API server serves them too.
+    frontend_dir: Path | None = None
     # The AI analyst uses Claude when a key is set; without one it uses a rule-based
     # planner that runs offline.
     anthropic_api_key: str | None = None
