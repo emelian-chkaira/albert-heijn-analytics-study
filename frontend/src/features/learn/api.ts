@@ -1,4 +1,4 @@
-// A few live numbers for the "Statistics in practice" page, from the other features' endpoints.
+// A few live numbers for the "Pick a method" page, from the other features' endpoints.
 
 import { useQuery } from "@tanstack/react-query";
 

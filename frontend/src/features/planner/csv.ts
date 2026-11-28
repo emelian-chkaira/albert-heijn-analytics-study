@@ -1,7 +1,7 @@
 // The drafted plan as a spreadsheet file, built in the browser.
 
 import type { Plan } from "./api";
-import { inFlyer } from "./WeekDetail";
+import { inFlyer } from "./Board";
 
 // Quote every text and defuse anything a spreadsheet would read as a formula.
 const cell = (value: string | number) =>

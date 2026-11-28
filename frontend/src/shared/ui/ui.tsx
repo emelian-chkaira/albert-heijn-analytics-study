@@ -3,6 +3,8 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
+import { WithTerms } from "./Term";
+
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <header className="page-header">
@@ -17,7 +19,7 @@ export function Card({ title, hint, children, className = "" }: {
 }) {
   return (
     <section className={`card ${className}`}>
-      {title && <h2>{title}</h2>}
+      {title && <h2><WithTerms text={title} /></h2>}
       {hint && <p className="hint">{hint}</p>}
       {children}
     </section>
@@ -29,7 +31,7 @@ export function Kpi({ label, value, note, tone }: {
 }) {
   return (
     <div className="kpi">
-      <span className="kpi-label">{label}</span>
+      <span className="kpi-label"><WithTerms text={label} /></span>
       <strong className="kpi-value">{value}</strong>
       {note && <span className={`kpi-note ${tone ?? ""}`}>{note}</span>}
     </div>

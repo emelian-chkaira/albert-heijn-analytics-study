@@ -10,6 +10,7 @@ import { STEPS, type Step } from "./steps";
 import "./tour.css";
 
 const PAD = 8;
+const CHAPTERS = [...new Set(STEPS.map((s) => s.chapter))];
 
 function find(step: Step): HTMLElement | null {
   if (!step.target) return null;
@@ -19,9 +20,14 @@ function find(step: Step): HTMLElement | null {
 
 function bringIntoView(element: HTMLElement, behavior: ScrollBehavior) {
   element.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" });
+  const phone = window.innerWidth <= 700;
+  if (!phone && element.closest(".topbar")) return;   // the top bar never scrolls away
   const r = element.getBoundingClientRect();
-  const wanted = window.innerWidth <= 700 ? 90 : Math.max((window.innerHeight - r.height) / 2 - 60, 80);
-  if (r.top < 60 || r.bottom > window.innerHeight * 0.72) window.scrollBy({ top: r.top - wanted, behavior });
+  // A wide block with no room beside it or under it goes up, so the card fits below it.
+  const cramped = !phone && Math.max(r.left, window.innerWidth - r.right) < 400 && window.innerHeight - r.bottom < 380;
+  const wanted = phone ? 90 : cramped ? 80 : Math.max((window.innerHeight - r.height) / 2 - 60, 80);
+  const under = phone ? 60 : 72;   // below this line a target is hidden by the top bar
+  if (r.top < under || r.bottom > window.innerHeight * 0.72 || (cramped && r.top > 100)) window.scrollBy({ top: r.top - wanted, behavior });
 }
 
 const place = (el: HTMLElement | null, r: Rect) => {
@@ -214,9 +220,16 @@ export default function Tour({ onClose }: { onClose: () => void }) {
         <div className="tour-progress" aria-hidden="true"><i style={{ width: `${(index / (STEPS.length - 1)) * 100}%` }} /></div>
         <div key={index} className="tour-content" aria-live="polite">
           {index === 0 && <div className="tour-brand"><Logo /><strong>Albert Heijn Analytics Study</strong></div>}
-          <span className="tour-count">{step.chapter}{index > 0 && !last ? ` · ${index} of ${STEPS.length - 2}` : ""}</span>
+          <div className="tour-where">
+            <span className="tour-count">{step.chapter}{index > 0 && !last ? ` · ${index} of ${STEPS.length - 2}` : ""}</span>
+            <select aria-label="Jump to a chapter" value={step.chapter}
+              onChange={(e) => go(STEPS.findIndex((s) => s.chapter === e.target.value))}>
+              {CHAPTERS.map((c) => <option key={c}>{c}</option>)}
+            </select>
+          </div>
           <h2 id="tour-title">{step.title}</h2>
           <p>{step.body}</p>
+          {step.read && <p className="tour-read"><b>{index === 0 || last ? "Tip" : "How to read it"}:</b> {step.read}</p>}
           {step.action && (
             <p className={done ? "tour-task done" : "tour-task"}>
               <span aria-hidden="true">{done ? "✓" : "👆"}</span>

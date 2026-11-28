@@ -1,8 +1,8 @@
 // The application shell: sidebar, navigation and the route table.
 // It knows which page belongs to which URL and nothing about what pages do.
 
-import { lazy, Suspense, useState } from "react";
-import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 
 import { useMeta } from "../features/catalog";
 import AssistantPage from "../features/assistant/AssistantPage";
@@ -13,15 +13,22 @@ import FlyerPage from "../features/flyer/FlyerPage";
 import ForecastPage from "../features/forecast/ForecastPage";
 import ModelQualityPage from "../features/model-quality/ModelQualityPage";
 import OverviewPage from "../features/overview/OverviewPage";
+import { PageGuide, section, StageBar } from "../features/journey";
+import JourneyPage from "../features/journey/JourneyPage";
 import SegmentsPage from "../features/segments/SegmentsPage";
 import { DemoNotice, useMode } from "./DemoNotice";
+import { menuOf, type Mode, modeFor } from "./modes";
+import { TopBar } from "./TopBar";
 import Tour from "../features/tour/Tour";
 import { longDate, num } from "../shared/lib/format";
 import { usePersisted } from "../shared/lib/usePersisted";
-import { Icon, type IconName, Logo } from "../shared/ui/Icon";
-import { ThemeToggle } from "../shared/ui/ThemeToggle";
+import { Icon } from "../shared/ui/Icon";
 
-// The business-intelligence pages are downloaded when first opened.
+// The other pages are downloaded when first opened.
+const CasesPage = lazy(() => import("../features/cases/CasesPage"));
+const ConceptsPage = lazy(() => import("../features/concepts/ConceptsPage"));
+const GlossaryPage = lazy(() => import("../features/glossary/GlossaryPage"));
+const WorkbenchPage = lazy(() => import("../features/workbench/WorkbenchPage"));
 const AnalystPage = lazy(() => import("../features/analyst/AnalystPage"));
 const ExperimentsPage = lazy(() => import("../features/experiments/ExperimentsPage"));
 const LearnPage = lazy(() => import("../features/learn/LearnPage"));
@@ -33,52 +40,38 @@ const OutlookPage = lazy(() => import("../features/outlook/OutlookPage"));
 const PlannerPage = lazy(() => import("../features/planner/PlannerPage"));
 const PerformancePage = lazy(() => import("../features/performance/PerformancePage"));
 
-const NAV = [
-  {
-    title: "Learn",
-    items: [
-      { to: "/statistics", icon: "book" as IconName, label: "Statistics in practice" },
-      { to: "/experiments", icon: "split" as IconName, label: "A/B experiments" },
-    ],
-  },
-  {
-    title: "Business",
-    items: [
-      { to: "/", icon: "home" as IconName, label: "Overview" },
-      { to: "/performance", icon: "quarter" as IconName, label: "Quarterly performance" },
-      { to: "/outlook", icon: "outlook" as IconName, label: "Business outlook" },
-      { to: "/kpis", icon: "target" as IconName, label: "KPIs and targets" },
-      { to: "/dashboard", icon: "board" as IconName, label: "My dashboard" },
-    ],
-  },
-  {
-    title: "Operations",
-    items: [
-      { to: "/branches", icon: "store" as IconName, label: "Branches" },
-      { to: "/flyer", icon: "tag" as IconName, label: "Weekly flyer" },
-      { to: "/planner", icon: "calendar" as IconName, label: "Flyer planner" },
-      { to: "/forecast", icon: "wave" as IconName, label: "Demand forecast" },
-      { to: "/segments", icon: "people" as IconName, label: "Customer segments" },
-      { to: "/customers", icon: "person" as IconName, label: "Customers & offers" },
-    ],
-  },
-  {
-    title: "Analyse",
-    items: [
-      { to: "/lab", icon: "flask" as IconName, label: "Analytics lab" },
-      { to: "/analyst", icon: "chat" as IconName, label: "AI analyst" },
-      { to: "/explore", icon: "table" as IconName, label: "Data and SQL" },
-    ],
-  },
-  {
-    title: "Project",
-    items: [
-      { to: "/quality", icon: "check" as IconName, label: "Model quality" },
-      { to: "/assistant", icon: "search" as IconName, label: "Document search" },
-      { to: "/data", icon: "database" as IconName, label: "Dataset" },
-    ],
-  },
-];
+/** The menu of the chosen tab. In Learn, only the current step is open. */
+function Menu({ mode, hidden }: { mode: Mode; hidden: string[] }) {
+  const { pathname } = useLocation();
+  const here = menuOf(mode).find((g) => g.pages.some((p) => p.to === section(pathname)))?.id;
+  const [opened, setOpened] = useState<Record<string, boolean>>({});
+  return (
+    <nav aria-label="Pages">
+      {menuOf(mode).map((group) => {
+        const number = "number" in group ? (group as { number: number }).number : null;
+        const open = number === null || (opened[group.id] ?? group.id === here);
+        return (
+          <div key={group.id} className="nav-group">
+            {number === null ? <span>{group.name}</span> : (
+              <button type="button" className={group.id === here ? "nav-stage here" : "nav-stage"}
+                aria-expanded={open} onClick={() => setOpened({ ...opened, [group.id]: !open })}>
+                <b>{number}</b>{group.name}<i aria-hidden="true" />
+              </button>
+            )}
+            <div className={open ? "nav-links" : "nav-links closed"}>
+              {group.pages.filter((p) => !hidden.includes(p.to)).map((item) => (
+                <NavLink key={item.to} to={item.to} end={item.to === "/"}>
+                  <Icon name={item.icon} />
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
 
 export default function App() {
   const meta = useMeta();
@@ -86,35 +79,20 @@ export default function App() {
   const { pathname } = useLocation();
   const [seenTour, setSeenTour] = usePersisted("gi-tour-seen", false);
   const [touring, setTouring] = useState(!seenTour);   // opens by itself on the first visit
+  const [chosen, setChosen] = usePersisted<Mode>("study-mode", "analytics");
+  const mode = modeFor(section(pathname), chosen);
+  useEffect(() => { if (mode !== chosen) setChosen(mode); }, [mode, chosen, setChosen]);
   const endTour = () => {
     setTouring(false);
     setSeenTour(true);
   };
 
   return (
-    <div className="layout">
+    <div className="shell">
+      <TopBar mode={mode} onMode={setChosen} onTour={() => setTouring(true)} />
+      <div className="layout">
       <aside className="sidebar">
-        <div className="brand">
-          <Logo />
-          <div>
-            <strong>Albert Heijn Analytics Study</strong>
-            <small>Statistics on open retail data</small>
-            <span className="mockup-tag">Unofficial study mock-up</span>
-          </div>
-        </div>
-        <nav>
-          {NAV.map((group) => (
-            <div key={group.title} className="nav-group">
-              <span>{group.title}</span>
-              {group.items.filter((item) => !(noSearch && item.to === "/assistant")).map((item) => (
-                <NavLink key={item.to} to={item.to} end={item.to === "/"}>
-                  <Icon name={item.icon} />
-                  {item.label}
-                </NavLink>
-              ))}
-            </div>
-          ))}
-        </nav>
+        <Menu mode={mode} hidden={noSearch ? ["/assistant"] : []} />
         {meta.data && (
           <dl className="data-note">
             <dt>Data up to</dt>
@@ -127,12 +105,12 @@ export default function App() {
             <dd>{num(meta.data.transaction_lines)}</dd>
           </dl>
         )}
-        <button className="tour-button" onClick={() => setTouring(true)}>▶ Take the tour</button>
-        <ThemeToggle />
-        <p className="disclaimer">Independent study project. Not affiliated with Albert Heijn.</p>
+        <p className="disclaimer">A learning project. Not affiliated with Albert Heijn.</p>
       </aside>
       <main key={pathname.split("/")[1]} className="page">
         <DemoNotice />
+        {mode === "learn" && <StageBar />}
+        <PageGuide key={mode} mode={mode} />
         <Suspense fallback={<p className="state">Loading…</p>}>
         <Routes>
           <Route path="/statistics" element={<LearnPage />} />
@@ -145,6 +123,13 @@ export default function App() {
           <Route path="/analyst" element={<AnalystPage />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/" element={<OverviewPage />} />
+          <Route path="/learn" element={<JourneyPage onTour={() => setTouring(true)} />} />
+          <Route path="/workbench" element={<WorkbenchPage />} />
+          <Route path="/business" element={<Navigate to="/" replace />} />
+          <Route path="/concepts" element={<ConceptsPage />} />
+          <Route path="/cases" element={<CasesPage />} />
+          <Route path="/cases/:id" element={<CasesPage />} />
+          <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/branches" element={<BranchesPage />} />
           <Route path="/branches/:id" element={<BranchesPage />} />
           <Route path="/flyer" element={<FlyerPage />} />
@@ -160,6 +145,7 @@ export default function App() {
         </Routes>
         </Suspense>
       </main>
+      </div>
       {touring && <Tour onClose={endTour} />}
     </div>
   );

@@ -1,14 +1,19 @@
-// The planning table: headline numbers, the weeks, the controls and the selected week.
+// The planning table: the strategy, the weeks, the controls and the selected week.
+
+import { useEffect, useRef, useState } from "react";
 
 import { eur, num, pct, shortDate } from "../../shared/lib/format";
 import { SpecChart } from "../../shared/ui/SpecChart";
 import { Card, Kpi, Loaded } from "../../shared/ui/ui";
 import { useMeta } from "../catalog";
 import { weekRange } from "../flyer";
-import { type Options, usePlan } from "./api";
+import { type Options, type Plan, usePlan } from "./api";
 import { Controls } from "./Controls";
 import { downloadPlan } from "./csv";
+import { dropZone } from "./drag";
+import { EffectBar } from "./EffectBar";
 import { SavedPlans } from "./SavedPlans";
+import { Strategies } from "./Strategies";
 import type { PlannerSettings } from "./useSettings";
 import { useSettled } from "./useSettled";
 import { WeekDetail } from "./WeekDetail";
@@ -19,8 +24,18 @@ export function PlanBoard({ options, planner, selected, onSelect }: {
   const settings = useSettled(planner.settings!, 250);   // do not recompute on every slider step
   const plan = usePlan(settings);
   const meta = useMeta();
+  // The draft before the latest one, so each change can show what it did.
+  const latest = useRef<Plan>();
+  const [before, setBefore] = useState<Plan>();
+  useEffect(() => {
+    if (!plan.data || plan.isPlaceholderData || plan.data === latest.current) return;
+    setBefore(latest.current);
+    latest.current = plan.data;
+  }, [plan.data, plan.isPlaceholderData]);
 
   return (
+    <>
+    <Strategies planner={planner} />
     <div className="planner">
       <Controls planner={planner} events={options.events} maxWeeks={options.weeks.length} />
       <div className="planner-main">
@@ -41,7 +56,7 @@ export function PlanBoard({ options, planner, selected, onSelect }: {
                 </div>
 
                 <div className="row-between wrap">
-                  <p className="muted small">{plan.isFetching ? "Recalculating…" : "Weeks are filled in order. Pin a product in a later week to hold it back for that week."}</p>
+                  <p className="muted small">Weeks are filled in order. Pick one, or drop an offer on it to move the offer there.</p>
                   <button onClick={() => downloadPlan(p)}>Download plan (CSV)</button>
                 </div>
                 <div className="timeline" role="tablist" aria-label="Planned weeks">
@@ -51,7 +66,11 @@ export function PlanBoard({ options, planner, selected, onSelect }: {
                     const used = budget ? Math.min(Math.max(own, 0) / budget, 1) : 0;
                     return (
                       <button key={w.week_start} role="tab" aria-selected={w === week} className={w === week ? "on" : ""}
-                        onClick={() => onSelect(w.week_start)}>
+                        onClick={() => onSelect(w.week_start)}
+                        {...dropZone(w !== week, (item) => {
+                          if (item.from === "flyer") planner.move(item.week, w.week_start, item.product, item.discount);
+                          else planner.pin(w.week_start, item.product, item.discount);
+                        })}>
                         <strong>{weekRange(w.week_start)}</strong>
                         <span className="chips-mini">
                           {w.events.filter((e) => e.kind !== "season").slice(0, 3).map((e) => <i key={e.key} className={e.kind.replace(" ", "-")}>{e.name}</i>)}
@@ -63,8 +82,14 @@ export function PlanBoard({ options, planner, selected, onSelect }: {
                   })}
                 </div>
 
+                <EffectBar week={week} before={before?.weeks.find((w) => w.week_start === week.week_start)}
+                  budget={budget} busy={plan.isFetching} planner={planner} />
+
                 <Loaded query={meta}>
-                  {(m) => <WeekDetail week={week} products={m.products} planner={planner} next={week.week_start === options.weeks[0]} />}
+                  {(m) => (
+                    <WeekDetail week={week} weeks={p.weeks.map((w) => w.week_start)} products={m.products} planner={planner}
+                      budget={budget} next={week.week_start === options.weeks[0]} />
+                  )}
                 </Loaded>
 
                 <Card title="Across the weeks" hint="Extra revenue and net margin of everything in each flyer, including promotions already on the calendar.">
@@ -81,5 +106,6 @@ export function PlanBoard({ options, planner, selected, onSelect }: {
         </Loaded>
       </div>
     </div>
+    </>
   );
 }

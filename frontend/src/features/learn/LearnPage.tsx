@@ -15,9 +15,9 @@ export default function LearnPage() {
 
   return (
     <>
-      <PageHeader title="Statistics in practice">
-        A learning project that shows real-world uses of statistics in a grocery business. Pick a question,
-        see which method answers it and what can fool you, then try it.
+      <PageHeader title="Pick a method">
+        A learning project to learn statistics, forecasting and analytics through real retail use cases. Pick a
+        question, see which method answers it and what can fool you, then try it.
       </PageHeader>
       <div className="chips topic-chips" role="group" aria-label="Topic">
         {TOPICS.map((t) => (

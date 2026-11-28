@@ -1,6 +1,9 @@
 // Our own small line icons and logo, drawn here so nothing has to be downloaded.
 
 const PATHS = {
+  upload: "M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5",
+  dice: "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm3.500 4.500h.01m7 0h.01m-3.510 3.500h.01m-3.510 3.500h.01m7 0h.01",
+  report: "M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7",
   book: "M12 6c-2-1.600-5-2-8-1.500V19c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500c-3-.500-6-.100-8 1.500zm0 0v14.500",
   split: "M4 12h5l5-6h6m-11 6l5 6h6M17 3l3 3-3 3m0 6l3 3-3 3",
   calendar: "M4 6h16v15H4zM4 10h16M8 3v5m8-5v5M8 14h3m3 0h2m-8 3h3",
@@ -32,14 +35,14 @@ export function Icon({ name }: { name: IconName }) {
   );
 }
 
-/** A shopping basket holding a bar chart: groceries plus intelligence. */
+/** Our own mark: a shopping basket holding a rising bar chart. Not anyone's trademark. */
 export function Logo() {
   return (
     <svg className="logo" viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" rx="12" fill="#ea580c" />
-      <path d="M12 18v-5M20 18V8M28 18v-7" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" />
-      <path d="M7 20h26l-3.2 11.2a2.5 2.5 0 0 1-2.4 1.8H12.600a2.5 2.5 0 0 1-2.4-1.8z" fill="#fff" />
-      <path d="M16 24v5M24 24v5" stroke="#ea580c" strokeWidth="2.4" strokeLinecap="round" />
+      <rect width="40" height="40" rx="13" fill="#fff" />
+      <path d="M13 19v-5M20 19v-9M27 19V7" stroke="#ff7900" strokeWidth="4" strokeLinecap="round" />
+      <path d="M6 19h28l-3.4 12.4a3 3 0 0 1-2.9 2.2H12.3a3 3 0 0 1-2.9-2.2z" fill="#00315c" />
+      <path d="M15.5 23.5v6M20 23.5v6M24.5 23.5v6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }

@@ -21,7 +21,7 @@ export default function FlyerPage() {
   const view = VIEWS.find((v) => v.key === params.get("view")) ?? VIEWS[0];
 
   return (
-    <>
+    <div className="bonus-theme">
       <div className="flyer-head">
         <PageHeader title="Weekly flyer">{view.intro}</PageHeader>
         <div className="segmented" role="tablist" aria-label="Flyer view">
@@ -40,6 +40,6 @@ export default function FlyerPage() {
           ? <PlannerView flyer={f} />
           : <Loaded query={meta}>{(m) => <ShopperFlyer flyer={f} products={m.products} stores={m.stores} />}</Loaded>)}
       </Loaded>
-    </>
+    </div>
   );
 }

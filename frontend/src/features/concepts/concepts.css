@@ -1,0 +1,11 @@
+.concept { gap: 16px; }
+.concept .slider { max-width: 340px; }
+.concept section h3 { margin: 0 0 6px; }
+.lesson { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+.lesson h3 { margin: 0 0 4px; }
+.interval-plot { width: 100%; height: auto; max-width: 720px; align-self: center; }
+.interval-plot text { fill: var(--muted); font-size: 11px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; }
+.pgrid span { text-align: center; padding: 6px 0; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.pgrid span.hit { background: var(--bad); color: var(--surface); font-weight: 700; }
+@media (max-width: 800px) { .lesson { grid-template-columns: 1fr; } }

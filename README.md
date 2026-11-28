@@ -1,6 +1,6 @@
 # Albert Heijn Analytics Study
 
-**A learning project that shows real-world uses of statistics in a supermarket business:** forecasting, hypothesis testing, clustering, classification, regression and time series, each tied to a decision somebody has to make.
+**A learning project to learn statistics, forecasting and analytics through real retail use cases.** It is built on real store and product data from open sources, with **simulated shoppers and sales**. Two tabs share the same pages: **Analytics** to do the work, starting with flyer planning, and **Learn** to study it as the six steps of an analysis: **Question → Data → Explore → Test → Model → Decide**. Every page can explain what it answers, how to read it and what can fool you.
 
 ![Python](https://img.shields.io/badge/Python-FastAPI-3776AB) ![React](https://img.shields.io/badge/React-TypeScript-3178C6) ![Models](https://img.shields.io/badge/models-scikit--learn%20%C2%B7%20statsmodels-F7931E) ![Architecture](https://img.shields.io/badge/architecture-clean%2C%20test--enforced-15803D) ![Data](https://img.shields.io/badge/shoppers-simulated-b45309)
 
@@ -15,15 +15,34 @@ A read-only demo on a small free server: if nobody has visited for a while, the 
 
 ![From open and simulated data, through statistics, to business decisions](docs/assets/overview.svg)
 
+## What you can do with it
+
+| | |
+|---|---|
+| **Plan the next flyers** | Pick a goal and compare four strategies, drag offers in and out or onto another week, watch revenue, margin and budget move with every change, undo, check the price rule and order dates, preview as a shopper. |
+| **Analyse your own CSV** | A data quality check, a scan for relationships that survive a multiple-testing correction, the right test for any two columns, trends, regression and a printable report. It runs in the browser: the file is not uploaded. |
+| **Read five case studies** | Promotions, ordering, planning horizon, personal offers, segments: each with a recommendation, a confidence level, evidence, limits and next steps. Print or save as PDF. |
+| **Play with six traps** | Sampling, confidence intervals, multiple testing, regression to the mean, Simpson's paradox, mean against median. |
+| **Look up any term** | Underlined words open a plain explanation; a glossary lists them all. |
+| **Explore the business** | Dashboard, branches, segments, forecasting, A/B test planning, flyer planning and 18 ready-made analyses. |
+
+The statistics behind the CSV page are written for this project and **checked against SciPy and statsmodels** in automated tests ([`frontend/tests`](frontend/tests)).
+
 ## A look inside
 
-| Interactive tour: follow the arrow and try things | Statistics in practice |
+| **Analytics**: next week's flyer and the business | **Flyer planner**: pick a goal |
 |---|---|
-| ![Tour arrow pointing at a slider on the A/B experiments page](docs/assets/tour.jpg) | ![Fourteen retail questions with the method that answers each](docs/assets/statistics.jpg) |
-| **A/B experiments**: what chance alone can do | **Flyer planner**: the next 12 weeks |
-| ![Simulation of 2,000 experiments with false alarms from peeking](docs/assets/experiments.jpg) | ![Planner with priorities, rules, weekly drafts and publishing](docs/assets/planner.jpg) |
-| **Weekly flyer**, as a shopper | |
-| ![Shopper flyer with deals and a practice loyalty card](docs/assets/flyer.jpg) | |
+| ![Analytics home with next week's offers and business figures](docs/assets/analytics.jpg) | ![Four flyer strategies and the weeks ahead](docs/assets/planner.jpg) |
+| **Arrange the flyer**: drag, change, undo | **Weekly flyer**, as a shopper |
+| ![Flyer board with offer cards, product shelf and the effect of the last change](docs/assets/board.jpg) | ![Shopper flyer with deals and a practice loyalty card](docs/assets/flyer.jpg) |
+| **Learn**: the six steps | Analyse your own CSV |
+| ![Learn page with the six steps from question to decision](docs/assets/home.jpg) | ![A statistical test explained in plain words with its chart](docs/assets/workbench.jpg) |
+| **Case studies**: a recommendation with its evidence | **Concept simulators**: see the trap happen |
+| ![Case study on whether promotions earn money](docs/assets/case.jpg) | ![Regression to the mean shown with sixty branches](docs/assets/concepts.jpg) |
+| **Interactive tour**: follow the arrow and try things | **A/B experiments**: what chance alone can do |
+| ![Tour arrow pointing at a slider](docs/assets/tour.jpg) | ![Simulation of 2,000 experiments with false alarms from peeking](docs/assets/experiments.jpg) |
+| **Pick a method**: question, method, trap | |
+| ![Fourteen retail questions with the method that answers each](docs/assets/statistics.jpg) | |
 
 ## What you can learn here
 
@@ -41,7 +60,7 @@ A read-only demo on a small free server: if nobody has visited for a while, the 
 | How price-sensitive are shoppers? | Log-log elasticity regression | Analytics lab |
 | Is it growth or the season? | STL decomposition, 8 forecasting models | Analytics lab, Business outlook |
 
-The **Statistics in practice** page lists 14 such cases, each with what can fool you and a link to try it. How to read every technique: [methods guide](docs/METHODS.md).
+The **Pick a method** page lists 14 such cases, each with what can fool you and a link to try it. How to read every technique: [methods guide](docs/METHODS.md).
 
 <details>
 <summary><b>Everything else in the app</b></summary>
@@ -51,7 +70,7 @@ The **Statistics in practice** page lists 14 such cases, each with what can fool
 | How is each branch doing, and what should it do this week? | **Branches**: trend, mix against the network, stock alerts, written findings |
 | What does next week's flyer look like to a customer? | **Weekly flyer**, shopper view: departments, search, personal deals, shopping list, practice pick-up order |
 | Which products go in, at what discount, and why? | **Weekly flyer**, planner view |
-| What should the next flyers be? | **Flyer planner**: priorities, rules, budget, Dutch retail calendar, order-by dates, save, compare, CSV, publish next week's draft to the shopper flyer |
+| What should the next flyers be? | **Flyer planner**: strategies, drag and drop, priorities, rules, budget, Dutch retail calendar, order-by dates, save, compare, CSV, publish next week's draft to the shopper flyer |
 | How did the last quarters go, and what is expected? | **Quarterly performance**, **Business outlook** |
 | Are we on target? | **KPIs and targets**, **My dashboard** |
 | Can I just ask? | **AI analyst** (works without a key; uses Claude when `ANTHROPIC_API_KEY` is set) |
@@ -124,7 +143,7 @@ No retailer publishes who bought what, so the receipts are simulated. The simula
 
 ## Run it
 
-Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 20+.
+Requirements: [uv](https://docs.astral.sh/uv/) and Node.js 20+ (the frontend tests need 22.18+).
 
 ```bash
 # 1. Backend: install, build the data and models (about 2 minutes), start the API
@@ -141,7 +160,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. An interactive tour starts on the first visit. API documentation: http://localhost:8000/docs, or [docs/api-reference.md](docs/api-reference.md) with real example responses.
+Open http://localhost:5173. An interactive tour starts on the first visit. The app opens on the Analytics tab. API documentation: http://localhost:8000/docs, or [docs/api-reference.md](docs/api-reference.md) with real example responses.
 
 <details>
 <summary><b>Docker, PostgreSQL, document search, Claude</b></summary>
@@ -185,7 +204,7 @@ cd backend && uv run pytest && uv run ruff check .
 ```
 
 ```bash
-cd frontend && npm run build
+cd frontend && npm test && npm run build
 ```
 
 ## Architecture
@@ -230,14 +249,19 @@ backend/grocery/
     branches/ customers/ overview/      read-only views
     warehouse/            analysis tables, SQL sandbox, upload, export
     outlook/              forecasting models, backtest, quarterly review
-    lab/                  19 statistical and business analyses
+    lab/                  18 statistical and business analyses
     kpis/ analyst/ briefing/            targets, question answering, PDF report
   pipeline/run.py         composition root of the batch job
   api/app.py              composition root of the web API
 frontend/src/
   app/                    shell and routes
   features/<name>/        that feature's API types, hooks, components and page
-  shared/                 HTTP client, UI pieces, formatting
+    journey/              the six steps, page guides, home page
+    workbench/            CSV analysis: domain/ is pure and tested, ui/ draws it
+    cases/ concepts/      case studies, simulators
+  shared/                 HTTP client, UI pieces, formatting, glossary
+    lib/stats/            tests, intervals and regression, no dependencies
+frontend/tests/           the statistics against SciPy and statsmodels
 ```
 
 - **Swap the data source.** A class reading real receipts replaces the simulation in one line.

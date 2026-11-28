@@ -54,7 +54,7 @@ export default function PlannerPage() {
   return (
     <>
       <PageHeader title="Flyer planner">
-        Draft the next flyers from the demand forecast, stock, your priorities and the Dutch retail year.
+        Build the coming weeks in four steps: choose a goal, arrange the offers, check them, publish. The numbers move as you do.
       </PageHeader>
       <Loaded query={options}>{(o) => <Planner options={o} />}</Loaded>
     </>

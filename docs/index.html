@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Albert Heijn Analytics Study: interactive infographic (unofficial)</title>
-<meta name="description" content="Unofficial learning project: real-world uses of statistics in a supermarket business, on open and simulated data.">
+<meta name="description" content="Unofficial learning project: statistics, forecasting and analytics through real retail use cases, on real store and product data with simulated shoppers and sales.">
 <style>
 :root{--bg:#f7f5f1;--card:#fff;--soft:#f3efe8;--ink:#1d1d1f;--muted:#625d55;--line:#e9e3d9;--accent:#d9480f;--accent-soft:#ffeede;--accent-ink:#fff;--second:#2563eb;--bad:#c0261b;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#101113;--card:#1a1c1f;--soft:#24272b;--ink:#edebe7;--muted:#a9a49b;--line:#313439;--accent:#ff8a3d;--accent-soft:#33231a;--accent-ink:#1f0e00;--second:#6ea8fe;--bad:#ff8a80;color-scheme:dark}}
@@ -49,13 +49,23 @@ footer{font-size:13px;color:var(--muted)}
 <body>
 <main>
   <header>
-    <p class="eyebrow">A learning project</p>
-    <h1>Real-world statistics in a supermarket</h1>
+    <p class="eyebrow">A learning project: statistics, forecasting and analytics through real retail use cases</p>
+    <h1>From a business question to a decision</h1>
     <p class="muted">Albert Heijn Analytics Study: click, drag and compare. <a id="repo" href="https://github.com/">Source code on GitHub</a></p>
   </header>
   <p class="notice"><strong>Unofficial.</strong> Not affiliated with, endorsed by or connected to Albert Heijn or Ahold Delhaize.
     Branches and products come from open data. Shoppers, receipts, stock and costs are <strong>simulated</strong>,
     so no number here describes the real company.</p>
+
+  <section aria-labelledby="h-app">
+    <h2 id="h-app">The app: two tabs</h2>
+    <p><strong>Analytics</strong> is for doing the work, starting with the flyer planner: pick a goal, drag offers in and out, and watch revenue,
+      margin and budget move with every change.</p>
+    <p><strong>Learn</strong> walks through the same project in six steps: <strong>Question → Data → Explore → Test → Model → Decide.</strong>
+      Bring your own CSV (analysed in your browser, with statistics checked against SciPy), read five case studies that end in a recommendation,
+      and play with six statistical traps.</p>
+    <p><a href="https://albert-heijn-analytics-study.onrender.com">Open the live app</a> (a small free server: the first load can take a minute).</p>
+  </section>
 
   <section aria-labelledby="h-flow">
     <h2 id="h-flow">From data to a decision</h2>

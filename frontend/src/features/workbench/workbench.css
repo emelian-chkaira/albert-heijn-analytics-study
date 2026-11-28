@@ -1,0 +1,26 @@
+.workbench { display: contents; }
+.dropzone { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; border: 2px dashed var(--muted-soft); border-radius: var(--radius); background: var(--surface); }
+.dropzone > div { flex: 1; min-width: 260px; }
+.dropzone.over { border-color: var(--accent); background: var(--accent-soft); }
+label.button { position: relative; border-radius: 8px; padding: 7px 14px; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+label.button input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+label.button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sample-note { font-size: 14px; }
+.sample-note summary { cursor: pointer; color: var(--accent-text); font-weight: 600; }
+.sample-note ul { padding-left: 20px; margin-top: 6px; }
+
+.tab-body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.column-name { overflow-wrap: anywhere; }
+.profile-grid .range { display: flex; justify-content: space-between; margin-top: -10px; font-size: 12px; }
+
+.meaning { padding-left: 20px; display: grid; gap: 4px; }
+.result h3 { margin: 0 0 6px; }
+
+.shares { display: grid; gap: 8px; }
+.shares > div { display: grid; grid-template-columns: minmax(90px, 180px) 1fr; gap: 12px; align-items: center; font-size: 14px; }
+.shares > div > div { display: flex; gap: 2px; height: 26px; }
+.shares i { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 3px; font-style: normal; font-size: 12px; overflow: hidden; }
+.shares b { color: #0b0b0b; background: rgba(255, 255, 255, 0.82); border-radius: 4px; padding: 0 4px; }
+ul.legend.plain { padding: 0; }

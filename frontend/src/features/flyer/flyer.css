@@ -5,7 +5,7 @@
 .segmented button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 
 .shop { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-.shop-bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; padding: 10px 0; background: var(--bg); }
+.shop-bar { position: sticky; top: var(--topbar); z-index: 5; display: flex; gap: 12px; padding: 10px 0; background: var(--bg); }
 .shop-bar input { flex: 1; min-width: 0; font: inherit; padding: 11px 20px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); }
 .shop-bar input:focus { border-color: var(--accent); outline: none; }
 .basket { display: flex; align-items: center; gap: 8px; border-radius: 999px; background: var(--brand-2); border-color: var(--brand-2); color: var(--brand-2-ink); padding: 8px 18px; white-space: nowrap; }
@@ -36,21 +36,21 @@
 .hero-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.55); transition: width 0.2s; }
 .hero-dots button.on { width: 26px; background: #fff; }
 
-.personal { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 22px; background: var(--accent-soft); scroll-margin-top: 70px; }
+.personal { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 22px; background: var(--accent-soft); scroll-margin-top: calc(var(--topbar) + 70px); }
 .personal .sub { font-size: 16px; margin: 4px 0 0; }
 .field.inline { flex-direction: row; align-items: center; gap: 8px; }
 
 .filters-row button.on { background: var(--brand-2); border-color: var(--brand-2); color: var(--brand-2-ink); }
 
-.shop-body { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 22px; align-items: start; scroll-margin-top: 70px; }
-.dept-nav { position: sticky; top: 70px; display: flex; flex-direction: column; gap: 3px; padding: 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.shop-body { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 22px; align-items: start; scroll-margin-top: calc(var(--topbar) + 70px); }
+.dept-nav { position: sticky; top: calc(var(--topbar) + 70px); display: flex; flex-direction: column; gap: 3px; padding: 14px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
 .dept-nav strong { padding: 0 10px 8px; }
 .dept-nav button { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: transparent; text-align: left; padding: 7px 12px; font-weight: 500; }
 .dept-nav button small { margin-left: auto; color: var(--muted); }
 .dept-nav button.on, .shop .dept-nav button.on:hover { background: var(--accent); color: var(--accent-ink); }
 .dept-nav button.on small { color: inherit; }
 .dept-sections { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
-.dept-sections section { scroll-margin-top: 70px; display: flex; flex-direction: column; gap: 12px; }
+.dept-sections section { scroll-margin-top: calc(var(--topbar) + 70px); display: flex; flex-direction: column; gap: 12px; }
 .dept-sections h3 { font-size: 22px; }
 .to-top { align-self: center; border-radius: 999px; padding: 8px 22px; }
 

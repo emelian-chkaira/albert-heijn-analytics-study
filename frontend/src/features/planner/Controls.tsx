@@ -23,13 +23,6 @@ function Slider({ label, hint, value, min, max, step, show, onChange }: {
   );
 }
 
-const PRESETS: { name: string; values: Partial<Settings> }[] = [
-  { name: "Balanced", values: { weight_margin: 1, weight_revenue: 0.4, weight_volume: 0.4, weight_stock: 0.5, weight_events: 0.6, max_weekly_loss: 600 } },
-  { name: "Protect margin", values: { weight_margin: 1, weight_revenue: 0.1, weight_volume: 0, weight_stock: 0.3, weight_events: 0.3, max_weekly_loss: 250 } },
-  { name: "Win traffic", values: { weight_margin: 0.3, weight_revenue: 0.8, weight_volume: 1, weight_stock: 0.2, weight_events: 0.5, max_weekly_loss: 1500 } },
-  { name: "Clear stock", values: { weight_margin: 0.5, weight_revenue: 0.3, weight_volume: 0.6, weight_stock: 1, weight_events: 0.2, max_weekly_loss: 900 } },
-];
-
 export function Controls({ planner, events, maxWeeks }: {
   planner: PlannerSettings; events: PlanEvent[]; maxWeeks: number;
 }) {
@@ -46,19 +39,9 @@ export function Controls({ planner, events, maxWeeks }: {
   return (
     <aside className={open ? "controls open" : "controls"}>
       <button className="controls-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? "Hide settings" : "Priorities, rules and assumptions"}
+        {open ? "Hide settings" : "Fine-tune: priorities, rules and assumptions"}
       </button>
-      <div className="chips" role="group" aria-label="Strategy presets">
-        {PRESETS.map((preset) => {
-          const on = Object.entries(preset.values).every(([k, v]) => s[k as NumberKey] === v);
-          return (
-            <button key={preset.name} className={on ? "on" : ""} aria-pressed={on} onClick={() => planner.change(preset.values)}>
-              {preset.name}
-            </button>
-          );
-        })}
-      </div>
-
+      <h3>Fine-tune</h3>
       <details open>
         <summary>Priorities</summary>
         {slider("weight_margin", "Margin", 0, 1, 0.1, weight)}

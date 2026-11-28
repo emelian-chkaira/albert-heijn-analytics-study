@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { eur, longDate, num, pct, shortDate, signedPct } from "../../shared/lib/format";
 import { Card, Kpi, Loaded, PageHeader } from "../../shared/ui/ui";
 import { useMeta } from "../catalog";
 import { useOverview } from "./api";
+import { NextFlyer } from "./NextFlyer";
 
 export default function OverviewPage() {
   const overview = useOverview();
@@ -12,23 +12,17 @@ export default function OverviewPage() {
 
   return (
     <>
-      <PageHeader title="Overview">
+      <NextFlyer />
+      <PageHeader title="Business overview">
         What sold, what will sell in the next four weeks, and which customers to talk to.
       </PageHeader>
-      <section className="promo-banner">
-        <div>
-          <h2>Next week's flyer is ready</h2>
-          <p>Browse it as a shopper: offers, personal deals, a shopping list and a practice pick-up order.</p>
-        </div>
-        <Link to="/flyer">Open the flyer</Link>
-      </section>
       <Loaded query={overview}>
         {(o) => {
           const growth = o.revenue_4w / o.revenue_prev_4w - 1;
           const improvement = 1 - o.model_wape / o.naive_wape;
           return (
             <>
-              <div className="kpi-grid">
+              <div className="kpi-grid six">
                 <Kpi
                   label="Revenue, last 4 weeks"
                   value={eur(o.revenue_4w)}
@@ -103,28 +97,6 @@ export default function OverviewPage() {
         )}
       </Loaded>
 
-      <div className="grid-3">
-        <Card title="Analyse every branch">
-          <p>Each branch next to the network: trend, category and customer mix, stock alerts and what to prepare for the flyer.</p>
-          <Link to="/branches">Open the branches →</Link>
-        </Card>
-        <Card title="Plan the weekly flyer">
-          <p>The demand model picks the products and discounts that add the most margin, with the reason for every choice and for every product left out.</p>
-          <Link to="/flyer">See next week's flyer →</Link>
-        </Card>
-        <Card title="1. Forecast demand">
-          <p>One model predicts units for every store and product, four weeks ahead, with an uncertainty range and a stock-risk list.</p>
-          <Link to="/forecast">Open the forecast →</Link>
-        </Card>
-        <Card title="2. Understand customers">
-          <p>Customers are grouped by how they shop each week: what they buy, how often, and how much they react to promotions.</p>
-          <Link to="/segments">See the segments →</Link>
-        </Card>
-        <Card title="3. Make personal offers">
-          <p>Each customer gets up to three offers, checked against stock and margin, with the reason written next to it.</p>
-          <Link to="/customers">Browse customers →</Link>
-        </Card>
-      </div>
     </>
   );
 }
