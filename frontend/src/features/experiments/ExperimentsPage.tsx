@@ -26,7 +26,7 @@ function Planner({ data }: { data: Baselines }) {
           <Select label="Product" value={productId} onChange={(v) => setProductId(Number(v))}>
             {data.products.map((p) => <option key={p.product_id} value={p.product_id}>{p.name} ({pct(p.share, 1)} buy it)</option>)}
           </Select>
-          <label className="field grow">
+          <label className="field grow" data-tour="effect">
             <span>Smallest effect worth finding: +{pct(lift)}</span>
             <input type="range" min={0.05} max={1} step={0.05} value={lift} onChange={(e) => setLift(Number(e.target.value))} />
           </label>

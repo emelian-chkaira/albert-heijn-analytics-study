@@ -17,9 +17,9 @@ A read-only demo on a small free server: if nobody has visited for a while, the 
 
 ## A look inside
 
-| Guided tour on first visit | Statistics in practice |
+| Interactive tour: follow the arrow and try things | Statistics in practice |
 |---|---|
-| ![Welcome screen of the tour](docs/assets/tour.jpg) | ![Fourteen retail questions with the method that answers each](docs/assets/statistics.jpg) |
+| ![Tour arrow pointing at a slider on the A/B experiments page](docs/assets/tour.jpg) | ![Fourteen retail questions with the method that answers each](docs/assets/statistics.jpg) |
 | **A/B experiments**: what chance alone can do | **Flyer planner**: the next 12 weeks |
 | ![Simulation of 2,000 experiments with false alarms from peeking](docs/assets/experiments.jpg) | ![Planner with priorities, rules, weekly drafts and publishing](docs/assets/planner.jpg) |
 | **Weekly flyer**, as a shopper | |
@@ -141,7 +141,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. A guided tour starts on the first visit. API documentation: http://localhost:8000/docs, or [docs/api-reference.md](docs/api-reference.md) with real example responses.
+Open http://localhost:5173. An interactive tour starts on the first visit. API documentation: http://localhost:8000/docs, or [docs/api-reference.md](docs/api-reference.md) with real example responses.
 
 <details>
 <summary><b>Docker, PostgreSQL, document search, Claude</b></summary>

@@ -42,20 +42,20 @@ export function Simulator({ baseline, alpha, suggested, hoped }: {
           <span>Times you check the result: {looks}</span>
           <input type="range" min={1} max={20} step={1} value={looks} onChange={(e) => setLooks(Number(e.target.value))} />
         </label>
-        <button className="primary" onClick={run} disabled={simulation.isPending}>
+        <button className="primary" data-tour="run" onClick={run} disabled={simulation.isPending}>
           {simulation.isPending ? "Running…" : `Run ${num(RUNS)} experiments`}
         </button>
       </div>
       <div className="chips" role="group" aria-label="Try these">
         <button onClick={() => { setTruth(0); setLooks(1); }}>An offer that does nothing</button>
-        <button onClick={() => { setTruth(0); setLooks(10); }}>Nothing, but peek 10 times</button>
+        <button data-tour="peek" onClick={() => { setTruth(0); setLooks(10); }}>Nothing, but peek 10 times</button>
         <button onClick={() => { setTruth(hoped); setLooks(1); setSize(undefined); }}>A real effect, right size</button>
         <button onClick={() => { setTruth(hoped); setLooks(1); setSize(Math.round(suggested / 5)); }}>A real effect, too small a test</button>
       </div>
       {simulation.isError && <p className="state error">{simulation.error.message}</p>}
       {s && (
         <>
-          <div className="kpi-grid">
+          <div className="kpi-grid" data-tour="result">
             <Kpi label="One of these experiments saw" value={`${points(s.example.difference)} points`}
               note={`95% range ${points(s.example.low)} to ${points(s.example.high)}, p = ${s.example.p_value.toFixed(3)}`} />
             <Kpi

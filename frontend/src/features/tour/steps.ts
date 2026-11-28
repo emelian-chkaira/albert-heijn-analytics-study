@@ -1,59 +1,95 @@
-// The stops of the guided tour: where to go, what to point at, and which statistics are at work.
+// The stops of the tour: where to go, what the arrow points at, and what the visitor can try there.
+
+export interface Action {
+  on: "click" | "input" | "change";
+  ask: string;
+  done: string;
+  /** Go to the next stop as soon as it is done. */
+  auto?: boolean;
+}
 
 export interface Step {
-  title: string; body: string; path?: string; target?: string; statistics?: string;
+  chapter: string; title: string; body: string;
+  path?: string;
+  /** CSS selector of what the arrow points at; ``fallback`` is used until it appears. */
+  target?: string;
+  fallback?: string;
+  action?: Action;
+  statistics?: string;
 }
 
 export const STEPS: Step[] = [
   {
-    title: "Welcome",
+    chapter: "Welcome", title: "Learn statistics by trying it",
     body: "This is a learning project that shows real-world uses of statistics in a supermarket business. "
-      + "Stores and products come from open data; the shoppers, their receipts, stock and costs are simulated. "
-      + "It is an unofficial study, not affiliated with Albert Heijn.",
+      + "Follow the arrow and try things yourself; it takes about two minutes. Stores and products are open data, "
+      + "shoppers and sales are simulated, and it is not affiliated with Albert Heijn.",
   },
   {
-    title: "Overview", path: "/", target: "main .kpi-grid",
-    body: "The headline numbers: what sold, and how it compares with the weeks before.",
-    statistics: "Descriptive statistics and period comparisons",
+    chapter: "The map", title: "Start with the questions", target: '.sidebar nav a[href="/statistics"]',
+    body: "Every page here answers a business question.",
+    action: { on: "click", ask: "Click “Statistics in practice”", done: "Opening it…", auto: true },
   },
   {
-    title: "Demand forecast", path: "/forecast", target: "main .page-header",
-    body: "How much will each store sell? Each forecast comes with a low and high case, and is checked against a simple guess.",
-    statistics: "Regression with gradient boosting, quantiles, forecast error",
+    chapter: "The map", title: "Question, method, trap", path: "/statistics", target: "main .topic-chips",
+    body: "Each card names the method and what can fool you.",
+    action: { on: "click", ask: "Pick a topic", done: "The cards are filtered." },
   },
   {
-    title: "Customer segments", path: "/segments", target: "main .page-header",
-    body: "Shoppers with similar habits are grouped so they can be served differently.",
-    statistics: "k-means clustering, silhouette score",
+    chapter: "Experiments", title: "How many shoppers do we need?", path: "/experiments", target: '[data-tour="effect"]',
+    body: "A small effect is hard to see, so it needs far more shoppers. Watch the numbers underneath.",
+    action: { on: "input", ask: "Drag this slider", done: "See how the sample size moved." },
+    statistics: "Sample size and power",
   },
   {
-    title: "Customers and offers", path: "/customers", target: "main .page-header",
-    body: "Pick a shopper and see which offers the model suggests, with a reason for each.",
-    statistics: "Classification, association between products",
+    chapter: "Experiments", title: "Set a trap", path: "/experiments", target: '[data-tour="peek"]',
+    body: "Suppose the offer does nothing at all, but we check the result ten times.",
+    action: { on: "click", ask: "Click this choice", done: "Set.", auto: true },
+    statistics: "Peeking",
   },
   {
-    title: "Weekly flyer", path: "/flyer", target: "main .shop-bar",
-    body: "The result as a shopper would see it. Search, filter and build a pretend shopping list.",
-    statistics: "Predicted demand at different discounts",
+    chapter: "Experiments", title: "Let chance play", path: "/experiments", target: '[data-tour="run"]',
+    body: "2,000 made-up experiments, each with an offer that has no effect.",
+    action: { on: "click", ask: "Run them", done: "Running…", auto: true },
+    statistics: "Simulation, false alarms",
   },
   {
-    title: "Flyer planner", path: "/planner", target: "main .planner-tabs",
-    body: "Draft the next flyers, check what past promotions really did, and publish next week's draft.",
-    statistics: "Baselines, uplift, optimisation under rules",
+    chapter: "Experiments", title: "Effects out of nothing", path: "/experiments",
+    target: '[data-tour="result"]', fallback: '[data-tour="run"]',
+    body: "Compare checking once with stopping at any good-looking check. The offer did nothing, yet peeking “finds” far more winners.",
+    statistics: "Hypothesis testing",
   },
   {
-    title: "A/B experiments", path: "/experiments", target: "main .card",
-    body: "Size a test, then run it thousands of times and watch chance create effects that are not there.",
-    statistics: "Hypothesis tests, power, false alarms, peeking",
+    chapter: "Forecasting", title: "What will sell?", path: "/forecast", target: "main .filters",
+    body: "Each forecast has a low and a high case, and is compared with a simple guess.",
+    action: { on: "change", ask: "Choose a store", done: "The chart now shows that store." },
+    statistics: "Gradient boosting, quantiles",
   },
   {
-    title: "Analytics lab", path: "/lab", target: "main .data-tables",
-    body: "Run classic analyses yourself. Each one is filled in, so one click gives a result.",
-    statistics: "t-test, ANOVA, chi-square, regression, elasticity, time series",
+    chapter: "Decisions", title: "Did promotions pay off?", path: "/planner", target: "main .planner-tabs",
+    body: "Selling more is not the same as earning more. The analytics tab shows the difference.",
+    action: { on: "click", ask: "Open another tab", done: "That is the other view." },
+    statistics: "Baselines and uplift",
   },
   {
-    title: "Statistics in practice", path: "/statistics", target: "main .topic-chips",
-    body: "The map of the project: a business question, the method that answers it, what can fool you, and where to try it. A good place to start.",
-    statistics: "All of the above",
+    chapter: "Decisions", title: "What the shopper sees", path: "/flyer", target: "main .shop-bar",
+    body: "The model's choices become a flyer. Search it, or build a pretend shopping list.",
+    statistics: "Demand at different discounts",
+  },
+  {
+    chapter: "Your turn", title: "Run a real analysis", path: "/lab", target: "main .data-main button.primary",
+    body: "How sensitive are shoppers to price? The inputs are already filled in.",
+    action: { on: "click", ask: "Run the analysis", done: "Calculating…", auto: true },
+    statistics: "Log-log regression",
+  },
+  {
+    chapter: "Your turn", title: "Read the result", path: "/lab",
+    target: '[data-tour="lab-result"] > :first-child', fallback: "main .data-main button.primary",
+    body: "Findings come first in plain words. Then ask what could mislead: were prices cut when demand was already high? (Nothing yet? Press Run.)",
+    statistics: "Price elasticity",
+  },
+  {
+    chapter: "Done", title: "That's the idea",
+    body: "Question first, then the method, then what could mislead you. “Statistics in practice” lists 14 cases to explore.",
   },
 ];

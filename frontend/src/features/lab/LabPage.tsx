@@ -88,7 +88,9 @@ function Runner({ analysis, datasets }: { analysis: Analysis; datasets: Dataset[
         {pin.error && <p className="state error">{pin.error.message}</p>}
         {result.error && <p className="state error">{result.error.message}</p>}
       </Card>
-      {result.data && <ResultView result={result.data} />}
+      {result.data && (
+        <div className="data-main" data-tour="lab-result"><ResultView result={result.data} /></div>
+      )}
     </>
   );
 }
