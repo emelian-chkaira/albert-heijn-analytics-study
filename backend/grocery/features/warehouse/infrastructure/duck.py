@@ -4,6 +4,7 @@ Sandbox: only the listed files are readable, configuration is locked, SQL typed 
 a user must be a single query, and runtime, memory and result size are capped.
 """
 
+import tempfile
 import threading
 from pathlib import Path
 
@@ -62,7 +63,15 @@ class Warehouse:
         self.timeout_s = timeout_s
         self.max_rows = max_rows
         paths = {name: literal(str(path.resolve())) for name, path in files.items()}
-        config = {"memory_limit": memory_limit, "threads": threads}
+        # A query too big for memory continues on disk. Each connection gets its own folder:
+        # DuckDB's default is inside the current folder, which a server may not write to.
+        self._spill = tempfile.TemporaryDirectory(prefix="grocery-sql-")
+        config = {
+            "memory_limit": memory_limit,
+            "threads": threads,
+            "temp_directory": self._spill.name,
+            "max_temp_directory_size": "1GB",
+        }
         self.conn = duckdb.connect(":memory:", config=config)
         self.conn.execute(f"SET allowed_paths = [{', '.join(paths.values())}]")
         self.conn.execute("SET enable_external_access = false")
@@ -108,6 +117,7 @@ class Warehouse:
 
     def close(self) -> None:
         self.conn.close()
+        self._spill.cleanup()
 
     def __enter__(self):
         return self

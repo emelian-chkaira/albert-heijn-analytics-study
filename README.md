@@ -7,6 +7,10 @@
 > [!IMPORTANT]
 > **Unofficial study.** Not affiliated with, endorsed by or connected to Albert Heijn or Ahold Delhaize. Branches and products come from open data; **shoppers, receipts, stock and costs are simulated**, so no number here describes the real company. The shopper pages are a mock-up: nothing can be ordered and no personal or payment data is asked for.
 
+### ▶ [Try the live app](https://albert-heijn-analytics-study.onrender.com)
+
+A read-only demo on a small free server: if nobody has visited for a while, the first load takes a minute or so.
+
 ### ▶ [Open the interactive infographic](https://emelian-chkaira.github.io/albert-heijn-analytics-study/)
 
 ![From open and simulated data, through statistics, to business decisions](docs/assets/overview.svg)
